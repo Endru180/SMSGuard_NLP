@@ -22,3 +22,8 @@ Penipuan berbasis SMS/WhatsApp (smishing) marak di Indonesia — modus kurir pal
 
 ## Dataset
 [SMS Spam Bahasa Indonesia](https://gist.github.com/agtbaskara/a1a7017027cc1df9d35cf06e1e5575b7) — 1.143 baris, 3 label (normal/penipuan/promosi), lisensi Creative Commons.
+
+## Initialization
+1. Make a venv file ('python -m venv .venv')
+2. Activate the venv ('.\.venv\Scripts\Activate.ps1')
+3. Download dependencies ('pip install -r requirements.txt')
