@@ -57,16 +57,33 @@ def evaluate_models():
         metrics_results.append({
             'fold': fold,
             'orig_macro_f1': f1_score(val_data['label'], preds_raw, average='macro', zero_division=0),
-            'orig_spam_recall': recall_score(val_data['label'], preds_raw, pos_label=1, zero_division=0),
+            'orig_macro_recall': recall_score(val_data['label'], preds_raw, average='macro', zero_division=0),
             'norm_macro_f1': f1_score(val_data['label'], preds_norm, average='macro', zero_division=0),
-            'norm_spam_recall': recall_score(val_data['label'], preds_norm, pos_label=1, zero_division=0)
+            'norm_macro_recall': recall_score(val_data['label'], preds_norm, average='macro', zero_division=0)
         })
 
     df_res = pd.DataFrame(metrics_results)
     print("\n=== EVALUATION RESULTS (MEAN +/- STD ACROSS FOLDS) ===")
-    print(f"Condition 1 (Original)          - Macro F1: {df_res['orig_macro_f1'].mean():.4f} (+/- {df_res['orig_macro_f1'].std():.4f})")
-    print(f"Condition 1 (Original)          - Spam Recall: {df_res['orig_spam_recall'].mean():.4f} (+/- {df_res['orig_spam_recall'].std():.4f})")
-    print(f"Condition 4 (Orig + Normalizer) - Macro F1: {df_res['norm_macro_f1'].mean():.4f} (+/- {df_res['norm_macro_f1'].std():.4f})")
+    print(
+        f"Original - Macro F1: "
+        f"{df_res['orig_macro_f1'].mean():.4f} "
+        f"(+/- {df_res['orig_macro_f1'].std():.4f})"
+    )
+    print(
+        f"Original - Macro Recall: "
+        f"{df_res['orig_macro_recall'].mean():.4f} "
+        f"(+/- {df_res['orig_macro_recall'].std():.4f})"
+    )
+    print(
+        f"Original + Normalizer - Macro F1: "
+        f"{df_res['norm_macro_f1'].mean():.4f} "
+        f"(+/- {df_res['norm_macro_f1'].std():.4f})"
+    )
+    print(
+        f"Original + Normalizer - Macro Recall: "
+        f"{df_res['norm_macro_recall'].mean():.4f} "
+        f"(+/- {df_res['norm_macro_recall'].std():.4f})"
+    )
 
 if __name__ == "__main__":
     evaluate_models()
