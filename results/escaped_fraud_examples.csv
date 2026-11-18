@@ -1,0 +1,27 @@
+model,level,original_idx,predicted_after_obfuscation,predicted_with_normalizer,obfuscated_text
+TF-IDF + LR,L1,570,normal,penipuan,yth isti sofiyah diminta $3gera hu8ungi bpk drs h lalu safi i m pd kadisdik ntb __num__ __num__ perihal seminar gr471s dari dikti bu sri tu diknas
+TF-IDF + LR,L1,469,normal,penipuan,sayang belikn aq pul5@ di nmr ini __phone__ nanti aq yg telp km ini aq pake hp tmn skrg yacc
+TF-IDF + LR,L2,570,normal,penipuan,yth isti sofiyah diminta s*e*g*e*r*4*@ h.u.b.u.n.g.1.! bpk drs h lalu safi i m pd kadisdik ntb __num__ __num__ perihal seminar g_r_4_@_t_1_!_s dari dikti bu sri tu diknas
+TF-IDF + LR,L2,280,promo,promo,dapatkan total h_4_@_d_1_!_4_@_h ratusan juta rupiah di kota __num__ berkah caranya k.k.l.l.1.!.k __url__ program s d __num__ agustus __year__
+TF-IDF + LR,L2,391,normal,penipuan,pangmeulikeun heula p_u_l_s_4_@ bpa anu simpati __rp__ we ke digantian ku bpa ieu nomor na nya __phone__
+TF-IDF + LR,L2,469,normal,penipuan,sayang belikn aq p~u~l~s~4~@ di nmr ini __phone__ nanti aq yg telp km ini aq pake hp tmn skrg yacc
+TF-IDF + LR,L3,570,normal,penipuan,yth isti sofiyah diminta s e 9 e r @ h H u 8 U N 9 i bpk drs h lalu safi i m pd kadisdik ntb __num__ __num__ perihal seminar 9 r 4 7 ! 5 dari dikti bu sri tu diknas
+TF-IDF + LR,L3,280,promo,penipuan,dapatkan total h @ d ! 4 h ratusan juta rupiah di kota __num__ berkah caranya k l ! K __url__ program s d __num__ agustus __year__
+TF-IDF + LR,L3,391,normal,penipuan,pangmeulikeun heula p p U l 5 4 bpa anu simpati __rp__ we ke digantian ku bpa ieu nomor na nya __phone__
+TF-IDF + LR,L3,469,normal,penipuan,sayang belikn aq P U l $ @ di nmr ini __phone__ nanti aq yg telp km ini aq pake hp tmn skrg yacc
+IndoBERT,L1,567,normal,penipuan,yank tolong isi in pul$a di no ini __num__ ini no baruq skrng penting
+IndoBERT,L1,375,promo,penipuan,mudahnya kta baru untuk p!njaman s d __rp__ 8unga __pct__ 9ra7i$ asuransi copy ktp dan kartu kredit atau slip gaji hub mido __num__ __num__
+IndoBERT,L1,541,promo,penipuan,toko jaya bb discount __pct__ berbagai type blackberry gemini __rp__ torch __rp__ dakota __num__ jta nokia samsung 1nfo kl!k __url__
+IndoBERT,L1,411,normal,penipuan,pesan resm1 dari __num__ care bahwa saya mend4patkan und1an ketiga uan9 7un@! __url__
+IndoBERT,L1,488,promo,penipuan,selamat anda m dptkan h4d!ah cek 7un4i __rp__ dari indosat p1n_anda __num__ fg __num__ u info pengambilan hadiah kunjungi website indosat __url__
+IndoBERT,L2,483,normal,penipuan,s~e~l~4~@~m~4~@~t no anda t~e~r~p~p~1~!~l~1~!~h m dptkan k_e_j_u_t_4_@_n h.4.@.d.1.!.4.@.h langsung dari __num__ care k~o~d~e p~e~m~e~n~4~@~n~g anda b __num__ cth __num__ utk 1_!_n_f_o lenkap kunjungi web kami __url__
+IndoBERT,L2,537,normal,penipuan,t-e-r-p-1-!-l-1-!-h dapat c.e.k __rp__ k~o~o~d~e triple c_c_e_k anda __num__ u 1*!*n*f*o k-l-l-1-!-k website __url__
+IndoBERT,L2,567,normal,normal,yank tolong isi in p~u~u~l~s~4~@ di no ini __num__ ini no baruq skrng penting
+IndoBERT,L2,308,normal,penipuan,1_!_n_n_f_o r~e~s~m~1~! pt tri care p*1*!*n p*e*m*e*n*n*4*@*n*g __num__ jf __num__ simcard anda r_e_s_m_1_! m*e*n*d*4*@*p*4*@*t*k*4*@*n h~4~@~d~1~!~4~@~h __num__ unit toyota yaris dari no __num__
+IndoBERT,L2,375,normal,promo,mudahnya kta baru untuk p~1~!~n~j~j~4~@~m~4~@~n s d __rp__ b_u_n_g_4_@ __pct__ g-r-4-@-t-1-!-s asuransi copy ktp dan kartu k_r_e_d_1_!_t atau slip gaji hub mido __num__ __num__
+IndoBERT,L2,477,promo,penipuan,s.e.l.4.@.m.4.@.t anda telah terdaftar member m p-p-u-l-s-4-@ dengan k.o.d.e agen d __num__ __num__ p-1-!-n anda __num__ s_4_@_l_d_o anda rp __num__ untuk menambah s-4-@-l-d-o ketik 1_!_n_f_o k.1.!.r.1.!.m ke __phone__
+IndoBERT,L2,541,promo,penipuan,toko jaya bb discount __pct__ berbagai type blackberry gemini __rp__ torch __rp__ dakota __num__ jta nokia samsung 1-!-n-f-o-o k*l*1*!*k __url__
+IndoBERT,L3,537,normal,penipuan,7 3 r p ! L 1 h dapat c c 3 k __rp__ K O D 3 triple c 3 k anda __num__ u 1 n f 0 K l 1 K website __url__
+IndoBERT,L3,567,normal,penipuan,yank tolong isi in p u l 5 A di no ini __num__ ini no baruq skrng penting
+IndoBERT,L3,541,promo,penipuan,toko jaya bb discount __pct__ berbagai type blackberry gemini __rp__ torch __rp__ dakota __num__ jta nokia samsung ! n F 0 K L ! K __url__
+IndoBERT,L3,411,normal,penipuan,pesan r e e 5 M M i dari __num__ care bahwa saya m e n D @ p 4 T t k k @ n u n d 1 @ N ketiga u A n 9 7 u n a ! __url__

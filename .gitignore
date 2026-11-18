@@ -216,3 +216,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+results/*_fold[0-9].csv
+results/*_preds_fold[0-9].csv
+*.zip
