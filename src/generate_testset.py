@@ -2,9 +2,9 @@ import pandas as pd
 from pathlib import Path
 
 try:
-    from .obfuscation import SMSObfuscator
+    from .fixed_generator import SMSObfuscator
 except ImportError:
-    from obfuscation import SMSObfuscator
+    from fixed_generator import SMSObfuscator
 
 
 def generate_testset(input_path="dataset/processed/dataset_clean.csv", output_path="dataset/obfuscated_testset.csv"):
@@ -21,7 +21,7 @@ def generate_testset(input_path="dataset/processed/dataset_clean.csv", output_pa
     missing = required - set(df.columns)
     if missing:
         raise ValueError(f"Input is missing required columns: {sorted(missing)}")
-    obfuscator = SMSObfuscator()
+    obfuscator = SMSObfuscator(seed=42)  # fixed seed -> same test set every run
     
     records = []
     for idx, row in df.iterrows():
