@@ -1,0 +1,7 @@
+model,class,precision,recall,f1,support
+TF-IDF + LR,normal,0.94,0.972,0.956,568
+TF-IDF + LR,penipuan,0.951,0.928,0.94,335
+TF-IDF + LR,promo,0.912,0.87,0.891,239
+IndoBERT,normal,0.977,0.968,0.973,568
+IndoBERT,penipuan,0.946,0.94,0.943,335
+IndoBERT,promo,0.907,0.933,0.92,239
