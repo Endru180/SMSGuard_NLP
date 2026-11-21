@@ -18,14 +18,15 @@ original_idx,label,tfidf_pred,indobert_pred,who_wrong,text
 478,penipuan,promo,promo,both,Selamat anda terdftr diProg GRATIS Nelp 1000Mnt&1000SMS keISAT+Internet hg 1000MB CUMA dg IsiUlang mulai 10rb. isiUlang pulsamu&Nikmati bonusnya.Cekbns: *555*3#
 536,penipuan,normal,normal,both,Terima kasih telah melakukan pengisian di counter kami WAR PUL CELL. Info: kami Melayani pembayaran tagihan PLN
 276,penipuan,promo,promo,both,"Casino online terbesar, www.jayabet4.com , daftarkan diri+ Raih bonus referral+ bonus cashback sportsbook 0.25% setiap minggu. Mainkan di Smartphone dan PC anda"
+295,penipuan,normal,normal,both,Guntur ingin berhubungan di Facebook:http://fb.com/l.1lnzH4p0lCM7ruG Balas “stop” unruk berhenti menerima sms Facebook.
 328,penipuan,promo,promo,both,"ISI PULSA lebih untung di MYVPLUS! selain dpt PULSA kamu bisa lsg dpt voucher diskon, dpt hadiah dan juga dpt point. Yuk klik : http://bit.ly/Myvplus"
 470,penipuan,normal,promo,both,Sayang sekali kamu kalah cepat. Tapi jangan khawatir! Ayo coba lagi di sesi berikutnya! * Pastikan kamu membaca pesan dari LINE Indonesia untuk mendapatkan info mengenai waktu dan hadiah pada event sesi berikutnya
+535,penipuan,normal,normal,both,Terima kasih telah melakukan isi ulang di sunny15.Trx Sukses sbsar 10.000 SN:[NO].BYR PLNTELKOM BISA.Kami tnggu kedatangan Anda kembali
 249,penipuan,promo,promo,both,Anyonghaseyo! Ngaku KPOPers Sejati?? Ayo lengkapi koleksi Video Kpopmu di http://kpop.xl.co.id. Skrg Harga video lebih murah loh! Info*123*2200#
 289,penipuan,promo,promo,both,"Gratis 120 menit Nelpon ke Sesama Indosat, 120 SMS ke Sesama Indosat&12 MB Internet slma 12 JAM tiap Isi Ulang 12 Rb.IsiUlang pulsamu 12Rb &Nikmati GRATISANnya"
 293,penipuan,promo,promo,both,"GRATIS PULSA hingga 250rb selama 7Hari 7Malam CUMA dg isi ulang mulai 10rb. Daftar SEGERA, ketik: GRATIS krm ke123(Reg ckp 1kali)Info: ketik INFO krm ke 123"
 263,penipuan,normal,normal,both,"Bella bingung bang mau nulis apa, daripada aq nulis panjang2 tapi serba salah, mending langsung ngobrol di tlpn aja deh bang ini no telp aq 0809-100-xxxx :)"
 290,penipuan,promo,promo,both,GRATIS 50 SMS ke sesame indosat selama 2 hari. Hanya dengna mengirimkan 50 SMS selama 10-16 Juni 2013. Bonus 1x diberikan maks 2x24jam. Info 100. US6
-556,penipuan,normal,normal,both,"Transfer ke Mandiri aja, a/n Resti Amanda norek [NO]"
 65,promo,penipuan,penipuan,both,"Dptkn kesempatan raih hadiah utama mobil Alphard dg cara tukar 500 poin senyum Anda dg 1 kupon Undian s.d tgl 20Jun13,ketik Undian Jmlh Poin ke 7887(Rp25)"
 154,promo,normal,normal,both,Nomor Anda telah diisi dengan nomor SN [NO].
 227,promo,normal,penipuan,both,"TrmKsh Anda Tlh Berhasil Mengisi Pulsa SMARTFREN 10.000.Mau Jualan PULSA/BAYAR LISTRIK,SPEEDY/TELKOM Hub:Agen BAROKAH/Mp Reload.Pasti untung?"
@@ -33,7 +34,6 @@ original_idx,label,tfidf_pred,indobert_pred,who_wrong,text
 86,promo,normal,normal,both,"Hayu dateng, mumpung ada ustad Fatih karim,beliau yg mengislamkan ustad Felix siaw"
 202,promo,penipuan,penipuan,both,Selamat!!anda telah mendapat gratis 200 sms dari SMSGIFT dari no. [NO_HP]. Info CS : 133/188
 93,promo,penipuan,penipuan,both,"Isi saldo TCASHmu  melalui jaringan ATM Bersama & ATM BCA! Lakukan transfer antar bank, Pilih bank TCASH (Kode bank 911). Gunakan No HP sbg no rekening tujuan."
-128,promo,normal,normal,both,"Mau jajan? Gak usah kemana-mana sob, jajan online aja, terutama buat kamu yang suka nge games, cek http://tsel.me/jajanonline"
 170,promo,penipuan,penipuan,both,Pelanggan Yth. Update informasi tarif terbaru anda di tsel.me/as atau hubungi 188 (Rp 300/call).
 1132,normal,normal,penipuan,indobert only,"Yg butuh kosan perbulan bisa langsung ditempatin. Lokasi di gang samping gokana setiabudi, khusus cewe jam bebas, bersih, fasilitas kasur sama lemari kunci pegang masing2. Harga 725/bulan. Bisa hub ####  id line: titaniadbl"
 780,normal,normal,promo,indobert only,Guys numpang promosi bisi ada yg butuh..  Dijual MacBook Air Layar 11inch Ram 4gb Ssd 128gb Garansi sisa 5 bulan Dijual karena jarang di pake..  Harga PM 
@@ -47,7 +47,6 @@ original_idx,label,tfidf_pred,indobert_pred,who_wrong,text
 252,penipuan,penipuan,normal,indobert only,"Ass, Sy Randy. Mengenai mobil yg sdh sy liat kondisi'y , kebetulan kami berminat. Mohon hub Bapa sy utk dibicarakan hrg netnya; Dr.H.DARMAWAN 0812xxxxxxx"
 280,penipuan,penipuan,promo,indobert only,dapatkan total hadiah ratusan juta rupiah di Kota 1000 Berkah. Caranya? Klik www.murahituim3.com/kota1000berkah Program s.d 9 Agustus 2013
 36,promo,promo,penipuan,indobert only,BONUS PULSA 10RB! Ayo isi pulsa min. 5rb & dapetkan bonus pulsa 10rb utk nelp ke nmr Tri! Hanya hari ini saja! Ayo buruan isi pulsa! T530
-38,promo,promo,penipuan,indobert only,BONUS PULSA 50rb cuma dgn isi ulang 25rb!! Hny Indosat yg bisa begini. Penawaran berlaku s/d 11 April 2016. Bonus 1x utk digunakan ke sesama Indosat Ooredoo
 199,promo,promo,normal,indobert only,"Selamat tambahan Flash Anda sudah aktif, berlaku s.d. 2016-08-07 23:59:59."
 226,promo,promo,penipuan,indobert only,Tri berBAGI bonus PULSA di bulan pernuh berkah! Isi pulsa min. 5rb dapet bonus pulsa 10rb utk nelp ke nmr Tri! Hanya hari ini saja! Ayo buruan isi pulsa! T496
 214,promo,promo,penipuan,indobert only,"Tambahan THR dr MatahariMall. Kode THR6 utk Diskon 6% Elektronik, kode THR15 utk Diskon 15% Lifestyle, kode THR25 utk Diskon 25% Fashion. http://mthr.ml/TSELTHR"
@@ -61,11 +60,10 @@ original_idx,label,tfidf_pred,indobert_pred,who_wrong,text
 992,normal,promo,normal,tfidf only,Penggunaan terakhir anda adalah 35417.00 dan telah memenuhi pemakaian pulsa minimum. Masa aktif kartu anda diperpanjang selama 30 hari dan akan aktif sampai 04/10/2016
 320,penipuan,normal,penipuan,tfidf only,"ini nomor baru papa, tolong kirimin pulsa 50.000 ke nomor baru papa [NO_HP]. Papa lagi di kantor polisi, ada masalah. Jangan telepon Papa."
 452,penipuan,promo,penipuan,tfidf only,"PROMO LEBARAN.Paket Service Motor+Olie HANYA 35rb(harga biasa Rp42rb)ada di Genuine Oil+GOP SHOP,Info [NO_HP]berlaku 15jui-15aug2013.www.genuineoil.co.id"
-295,penipuan,normal,penipuan,tfidf only,Guntur ingin berhubungan di Facebook:http://fb.com/l.1lnzH4p0lCM7ruG Balas “stop” unruk berhenti menerima sms Facebook.
 353,penipuan,normal,penipuan,tfidf only,"Maaf saya Bu Nur, tanah yang di tanjung api-api saya sudah lihat dan sudah cocok, untuk masalah harga tolong hubungi suami saya aja, pak H.SULAIMAN di no hp. 08xxxxxx, karena kebetulan saya ada acara.Tks"
 358,penipuan,normal,penipuan,tfidf only,"Maaf…! saya bu RATNA meganai RUMAH saya Sudah liat, soalnya saya lagi di bandara silahkan hubungi suami saya H. ARIF ISKANDAR,SE hp:[NO_HP] trims."
-535,penipuan,normal,penipuan,tfidf only,Terima kasih telah melakukan isi ulang di sunny15.Trx Sukses sbsar 10.000 SN:[NO].BYR PLNTELKOM BISA.Kami tnggu kedatangan Anda kembali
 409,penipuan,normal,penipuan,tfidf only,"Penyetoran Angsuran'nya kalau mau di bayar harap Tlp dlu ke atasan sy Bpk IWAN, hp.[NO_HP], Dri INDOMOBIL FINANCE, Tks"
+556,penipuan,normal,penipuan,tfidf only,"Transfer ke Mandiri aja, a/n Resti Amanda norek [NO]"
 201,promo,penipuan,promo,tfidf only,Selamat! Anda sudah mengaktifkan INSTINK utk dpt info menarik dari Telkomsel. Info berhenti program:*600*600#. CS:133/188
 222,promo,normal,promo,tfidf only,"Terkini, ungkapin apa yang ada dipikiranmu lewat sticker line, beli pake pulsa TSel https://store.line.me/ download di stickershop"
 13,promo,normal,promo,tfidf only,"Anda akan menerima setting ponsel, agar ponsel Anda dapat mengakses internet dan berkirim foto/MMS. Jika Anda setuju balas pesan ini (gratis) dengan ketik Y."
@@ -87,4 +85,5 @@ original_idx,label,tfidf_pred,indobert_pred,who_wrong,text
 237,promo,penipuan,promo,tfidf only,Mau nonton bioskop gratis bersama keluarga? Cigna berikan khusus untuk Anda. Tunggu telepon dari kami. Info Cigna Klik bit.ly/tentangCIGNA
 87,promo,normal,promo,tfidf only,Hi! Ayo coba Grab untuk pemesanan taxi yang cepat dan aman. Klik: https://invite.grab.co/37aa4d
 91,promo,penipuan,promo,tfidf only,Ikuti JobFairActive & UjiKlyakanKerjaBerstifikat @PlasaTelkomMlg 9Feb13. dptkan platihan Intrview&Rekom kerja ke ribuan Ph. Info: www.indogetjob.com/[NO_HP]
+128,promo,normal,promo,tfidf only,"Mau jajan? Gak usah kemana-mana sob, jajan online aja, terutama buat kamu yang suka nge games, cek http://tsel.me/jajanonline"
 229,promo,normal,promo,tfidf only,"Use my invite code, nxmvf722ue, and get a free ride up to Rp75,000. Redeem it at https://www.uber.com/invite/nxmvf722ue"

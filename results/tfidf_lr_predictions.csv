@@ -4858,7 +4858,7 @@ tfidf_lr,True,2,L1,266,penipuan,penipuan
 tfidf_lr,True,2,L1,268,penipuan,penipuan
 tfidf_lr,True,2,L1,271,penipuan,penipuan
 tfidf_lr,True,2,L1,274,penipuan,penipuan
-tfidf_lr,True,2,L1,276,penipuan,promo
+tfidf_lr,True,2,L1,276,penipuan,normal
 tfidf_lr,True,2,L1,278,penipuan,penipuan
 tfidf_lr,True,2,L1,279,penipuan,penipuan
 tfidf_lr,True,2,L1,287,penipuan,penipuan
@@ -5086,7 +5086,7 @@ tfidf_lr,True,2,L2,266,penipuan,penipuan
 tfidf_lr,True,2,L2,268,penipuan,penipuan
 tfidf_lr,True,2,L2,271,penipuan,penipuan
 tfidf_lr,True,2,L2,274,penipuan,penipuan
-tfidf_lr,True,2,L2,276,penipuan,normal
+tfidf_lr,True,2,L2,276,penipuan,promo
 tfidf_lr,True,2,L2,278,penipuan,penipuan
 tfidf_lr,True,2,L2,279,penipuan,penipuan
 tfidf_lr,True,2,L2,287,penipuan,penipuan
@@ -5260,7 +5260,7 @@ tfidf_lr,True,2,L2,1130,normal,normal
 tfidf_lr,True,2,L2,1136,normal,normal
 tfidf_lr,True,2,L2,1141,normal,normal
 tfidf_lr,True,2,L3,6,promo,promo
-tfidf_lr,True,2,L3,15,promo,promo
+tfidf_lr,True,2,L3,15,promo,penipuan
 tfidf_lr,True,2,L3,16,promo,promo
 tfidf_lr,True,2,L3,26,promo,normal
 tfidf_lr,True,2,L3,31,promo,promo
@@ -6723,7 +6723,7 @@ tfidf_lr,True,3,L1,433,penipuan,penipuan
 tfidf_lr,True,3,L1,434,penipuan,penipuan
 tfidf_lr,True,3,L1,454,penipuan,penipuan
 tfidf_lr,True,3,L1,462,penipuan,penipuan
-tfidf_lr,True,3,L1,469,penipuan,penipuan
+tfidf_lr,True,3,L1,469,penipuan,normal
 tfidf_lr,True,3,L1,475,penipuan,penipuan
 tfidf_lr,True,3,L1,477,penipuan,penipuan
 tfidf_lr,True,3,L1,481,penipuan,penipuan
@@ -6901,7 +6901,7 @@ tfidf_lr,True,3,L2,221,promo,promo
 tfidf_lr,True,3,L2,231,promo,promo
 tfidf_lr,True,3,L2,233,promo,promo
 tfidf_lr,True,3,L2,235,promo,normal
-tfidf_lr,True,3,L2,237,promo,normal
+tfidf_lr,True,3,L2,237,promo,penipuan
 tfidf_lr,True,3,L2,245,penipuan,penipuan
 tfidf_lr,True,3,L2,246,penipuan,penipuan
 tfidf_lr,True,3,L2,249,penipuan,promo
@@ -6913,7 +6913,7 @@ tfidf_lr,True,3,L2,269,penipuan,penipuan
 tfidf_lr,True,3,L2,270,penipuan,penipuan
 tfidf_lr,True,3,L2,273,penipuan,penipuan
 tfidf_lr,True,3,L2,277,penipuan,penipuan
-tfidf_lr,True,3,L2,280,penipuan,promo
+tfidf_lr,True,3,L2,280,penipuan,penipuan
 tfidf_lr,True,3,L2,284,penipuan,penipuan
 tfidf_lr,True,3,L2,289,penipuan,promo
 tfidf_lr,True,3,L2,293,penipuan,promo
@@ -7097,7 +7097,7 @@ tfidf_lr,True,3,L3,66,promo,promo
 tfidf_lr,True,3,L3,73,promo,promo
 tfidf_lr,True,3,L3,82,promo,promo
 tfidf_lr,True,3,L3,85,promo,promo
-tfidf_lr,True,3,L3,93,promo,penipuan
+tfidf_lr,True,3,L3,93,promo,normal
 tfidf_lr,True,3,L3,95,promo,promo
 tfidf_lr,True,3,L3,97,promo,promo
 tfidf_lr,True,3,L3,99,promo,promo
@@ -8694,7 +8694,7 @@ tfidf_lr,True,4,L2,80,promo,promo
 tfidf_lr,True,4,L2,84,promo,promo
 tfidf_lr,True,4,L2,87,promo,normal
 tfidf_lr,True,4,L2,89,promo,promo
-tfidf_lr,True,4,L2,91,promo,normal
+tfidf_lr,True,4,L2,91,promo,penipuan
 tfidf_lr,True,4,L2,98,promo,promo
 tfidf_lr,True,4,L2,101,promo,promo
 tfidf_lr,True,4,L2,102,promo,promo

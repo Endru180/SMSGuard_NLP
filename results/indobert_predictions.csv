@@ -10,7 +10,7 @@ indobert,False,0,clean,21,promo,promo
 indobert,False,0,clean,28,promo,promo
 indobert,False,0,clean,36,promo,penipuan
 indobert,False,0,clean,37,promo,promo
-indobert,False,0,clean,38,promo,penipuan
+indobert,False,0,clean,38,promo,promo
 indobert,False,0,clean,46,promo,promo
 indobert,False,0,clean,52,promo,promo
 indobert,False,0,clean,55,promo,promo
@@ -239,7 +239,7 @@ indobert,False,0,L1,21,promo,promo
 indobert,False,0,L1,28,promo,promo
 indobert,False,0,L1,36,promo,promo
 indobert,False,0,L1,37,promo,promo
-indobert,False,0,L1,38,promo,penipuan
+indobert,False,0,L1,38,promo,promo
 indobert,False,0,L1,46,promo,promo
 indobert,False,0,L1,52,promo,promo
 indobert,False,0,L1,55,promo,promo
@@ -475,7 +475,7 @@ indobert,False,0,L2,55,promo,promo
 indobert,False,0,L2,65,promo,penipuan
 indobert,False,0,L2,67,promo,promo
 indobert,False,0,L2,71,promo,promo
-indobert,False,0,L2,83,promo,penipuan
+indobert,False,0,L2,83,promo,promo
 indobert,False,0,L2,88,promo,promo
 indobert,False,0,L2,92,promo,promo
 indobert,False,0,L2,96,promo,promo
@@ -493,9 +493,9 @@ indobert,False,0,L2,180,promo,promo
 indobert,False,0,L2,185,promo,promo
 indobert,False,0,L2,186,promo,promo
 indobert,False,0,L2,187,promo,promo
-indobert,False,0,L2,191,promo,normal
+indobert,False,0,L2,191,promo,penipuan
 indobert,False,0,L2,192,promo,penipuan
-indobert,False,0,L2,198,promo,normal
+indobert,False,0,L2,198,promo,promo
 indobert,False,0,L2,199,promo,normal
 indobert,False,0,L2,201,promo,promo
 indobert,False,0,L2,207,promo,promo
@@ -552,7 +552,7 @@ indobert,False,0,L2,463,penipuan,penipuan
 indobert,False,0,L2,467,penipuan,penipuan
 indobert,False,0,L2,472,penipuan,penipuan
 indobert,False,0,L2,482,penipuan,penipuan
-indobert,False,0,L2,483,penipuan,normal
+indobert,False,0,L2,483,penipuan,penipuan
 indobert,False,0,L2,485,penipuan,penipuan
 indobert,False,0,L2,486,penipuan,penipuan
 indobert,False,0,L2,489,penipuan,penipuan
@@ -697,7 +697,7 @@ indobert,False,0,L3,21,promo,promo
 indobert,False,0,L3,28,promo,promo
 indobert,False,0,L3,36,promo,promo
 indobert,False,0,L3,37,promo,promo
-indobert,False,0,L3,38,promo,penipuan
+indobert,False,0,L3,38,promo,promo
 indobert,False,0,L3,46,promo,promo
 indobert,False,0,L3,52,promo,promo
 indobert,False,0,L3,55,promo,promo
@@ -926,7 +926,7 @@ indobert,True,0,clean,21,promo,promo
 indobert,True,0,clean,28,promo,promo
 indobert,True,0,clean,36,promo,penipuan
 indobert,True,0,clean,37,promo,promo
-indobert,True,0,clean,38,promo,penipuan
+indobert,True,0,clean,38,promo,promo
 indobert,True,0,clean,46,promo,promo
 indobert,True,0,clean,52,promo,promo
 indobert,True,0,clean,55,promo,promo
@@ -1155,7 +1155,7 @@ indobert,True,0,L1,21,promo,promo
 indobert,True,0,L1,28,promo,promo
 indobert,True,0,L1,36,promo,penipuan
 indobert,True,0,L1,37,promo,promo
-indobert,True,0,L1,38,promo,penipuan
+indobert,True,0,L1,38,promo,promo
 indobert,True,0,L1,46,promo,promo
 indobert,True,0,L1,52,promo,promo
 indobert,True,0,L1,55,promo,promo
@@ -1384,7 +1384,7 @@ indobert,True,0,L2,21,promo,promo
 indobert,True,0,L2,28,promo,promo
 indobert,True,0,L2,36,promo,penipuan
 indobert,True,0,L2,37,promo,promo
-indobert,True,0,L2,38,promo,penipuan
+indobert,True,0,L2,38,promo,promo
 indobert,True,0,L2,46,promo,promo
 indobert,True,0,L2,52,promo,promo
 indobert,True,0,L2,55,promo,promo
@@ -1416,7 +1416,7 @@ indobert,True,0,L2,199,promo,normal
 indobert,True,0,L2,201,promo,promo
 indobert,True,0,L2,207,promo,promo
 indobert,True,0,L2,222,promo,promo
-indobert,True,0,L2,226,promo,penipuan
+indobert,True,0,L2,226,promo,promo
 indobert,True,0,L2,227,promo,penipuan
 indobert,True,0,L2,228,promo,promo
 indobert,True,0,L2,236,promo,promo
@@ -1613,7 +1613,7 @@ indobert,True,0,L3,21,promo,promo
 indobert,True,0,L3,28,promo,promo
 indobert,True,0,L3,36,promo,penipuan
 indobert,True,0,L3,37,promo,promo
-indobert,True,0,L3,38,promo,penipuan
+indobert,True,0,L3,38,promo,promo
 indobert,True,0,L3,46,promo,promo
 indobert,True,0,L3,52,promo,promo
 indobert,True,0,L3,55,promo,promo
@@ -1644,7 +1644,7 @@ indobert,True,0,L3,198,promo,promo
 indobert,True,0,L3,199,promo,normal
 indobert,True,0,L3,201,promo,promo
 indobert,True,0,L3,207,promo,promo
-indobert,True,0,L3,222,promo,promo
+indobert,True,0,L3,222,promo,penipuan
 indobert,True,0,L3,226,promo,penipuan
 indobert,True,0,L3,227,promo,penipuan
 indobert,True,0,L3,228,promo,promo
@@ -2106,7 +2106,7 @@ indobert,False,1,L1,208,promo,promo
 indobert,False,1,L1,209,promo,promo
 indobert,False,1,L1,211,promo,penipuan
 indobert,False,1,L1,212,promo,promo
-indobert,False,1,L1,214,promo,penipuan
+indobert,False,1,L1,214,promo,promo
 indobert,False,1,L1,230,promo,promo
 indobert,False,1,L1,244,penipuan,penipuan
 indobert,False,1,L1,254,penipuan,penipuan
@@ -2315,7 +2315,7 @@ indobert,False,1,L2,94,promo,promo
 indobert,False,1,L2,100,promo,promo
 indobert,False,1,L2,104,promo,promo
 indobert,False,1,L2,109,promo,promo
-indobert,False,1,L2,117,promo,normal
+indobert,False,1,L2,117,promo,promo
 indobert,False,1,L2,120,promo,promo
 indobert,False,1,L2,123,promo,promo
 indobert,False,1,L2,124,promo,promo
@@ -2346,7 +2346,7 @@ indobert,False,1,L2,272,penipuan,penipuan
 indobert,False,1,L2,281,penipuan,penipuan
 indobert,False,1,L2,282,penipuan,normal
 indobert,False,1,L2,283,penipuan,penipuan
-indobert,False,1,L2,299,penipuan,penipuan
+indobert,False,1,L2,299,penipuan,normal
 indobert,False,1,L2,304,penipuan,penipuan
 indobert,False,1,L2,307,penipuan,penipuan
 indobert,False,1,L2,310,penipuan,penipuan
@@ -2522,7 +2522,7 @@ indobert,False,1,L3,2,promo,promo
 indobert,False,1,L3,3,promo,promo
 indobert,False,1,L3,5,promo,promo
 indobert,False,1,L3,9,promo,promo
-indobert,False,1,L3,13,promo,promo
+indobert,False,1,L3,13,promo,normal
 indobert,False,1,L3,17,promo,promo
 indobert,False,1,L3,18,promo,normal
 indobert,False,1,L3,19,promo,promo
@@ -2631,7 +2631,7 @@ indobert,False,1,L3,543,penipuan,penipuan
 indobert,False,1,L3,552,penipuan,penipuan
 indobert,False,1,L3,557,penipuan,penipuan
 indobert,False,1,L3,558,penipuan,penipuan
-indobert,False,1,L3,567,penipuan,normal
+indobert,False,1,L3,567,penipuan,penipuan
 indobert,False,1,L3,573,penipuan,penipuan
 indobert,False,1,L3,575,normal,normal
 indobert,False,1,L3,580,normal,normal
@@ -2755,7 +2755,7 @@ indobert,True,1,clean,13,promo,promo
 indobert,True,1,clean,17,promo,promo
 indobert,True,1,clean,18,promo,normal
 indobert,True,1,clean,19,promo,promo
-indobert,True,1,clean,22,promo,penipuan
+indobert,True,1,clean,22,promo,promo
 indobert,True,1,clean,24,promo,promo
 indobert,True,1,clean,25,promo,promo
 indobert,True,1,clean,29,promo,promo
@@ -2984,7 +2984,7 @@ indobert,True,1,L1,13,promo,promo
 indobert,True,1,L1,17,promo,promo
 indobert,True,1,L1,18,promo,normal
 indobert,True,1,L1,19,promo,promo
-indobert,True,1,L1,22,promo,penipuan
+indobert,True,1,L1,22,promo,promo
 indobert,True,1,L1,24,promo,promo
 indobert,True,1,L1,25,promo,promo
 indobert,True,1,L1,29,promo,promo
@@ -3249,7 +3249,7 @@ indobert,True,1,L2,194,promo,promo
 indobert,True,1,L2,200,promo,promo
 indobert,True,1,L2,208,promo,promo
 indobert,True,1,L2,209,promo,promo
-indobert,True,1,L2,211,promo,promo
+indobert,True,1,L2,211,promo,penipuan
 indobert,True,1,L2,212,promo,promo
 indobert,True,1,L2,214,promo,penipuan
 indobert,True,1,L2,230,promo,promo
@@ -3310,7 +3310,7 @@ indobert,True,1,L2,517,penipuan,penipuan
 indobert,True,1,L2,526,penipuan,penipuan
 indobert,True,1,L2,534,penipuan,penipuan
 indobert,True,1,L2,536,penipuan,penipuan
-indobert,True,1,L2,537,penipuan,penipuan
+indobert,True,1,L2,537,penipuan,promo
 indobert,True,1,L2,538,penipuan,penipuan
 indobert,True,1,L2,539,penipuan,penipuan
 indobert,True,1,L2,542,penipuan,penipuan
@@ -3442,7 +3442,7 @@ indobert,True,1,L3,13,promo,promo
 indobert,True,1,L3,17,promo,promo
 indobert,True,1,L3,18,promo,normal
 indobert,True,1,L3,19,promo,promo
-indobert,True,1,L3,22,promo,penipuan
+indobert,True,1,L3,22,promo,promo
 indobert,True,1,L3,24,promo,promo
 indobert,True,1,L3,25,promo,promo
 indobert,True,1,L3,29,promo,promo
@@ -3478,7 +3478,7 @@ indobert,True,1,L3,194,promo,promo
 indobert,True,1,L3,200,promo,promo
 indobert,True,1,L3,208,promo,promo
 indobert,True,1,L3,209,promo,promo
-indobert,True,1,L3,211,promo,promo
+indobert,True,1,L3,211,promo,penipuan
 indobert,True,1,L3,212,promo,promo
 indobert,True,1,L3,214,promo,penipuan
 indobert,True,1,L3,230,promo,promo
@@ -3722,7 +3722,7 @@ indobert,False,2,clean,276,penipuan,promo
 indobert,False,2,clean,278,penipuan,penipuan
 indobert,False,2,clean,279,penipuan,penipuan
 indobert,False,2,clean,287,penipuan,penipuan
-indobert,False,2,clean,295,penipuan,penipuan
+indobert,False,2,clean,295,penipuan,normal
 indobert,False,2,clean,302,penipuan,penipuan
 indobert,False,2,clean,305,penipuan,penipuan
 indobert,False,2,clean,315,penipuan,penipuan
@@ -3772,7 +3772,7 @@ indobert,False,2,clean,519,penipuan,penipuan
 indobert,False,2,clean,521,penipuan,penipuan
 indobert,False,2,clean,524,penipuan,penipuan
 indobert,False,2,clean,525,penipuan,penipuan
-indobert,False,2,clean,535,penipuan,penipuan
+indobert,False,2,clean,535,penipuan,normal
 indobert,False,2,clean,545,penipuan,penipuan
 indobert,False,2,clean,546,penipuan,penipuan
 indobert,False,2,clean,551,penipuan,penipuan
@@ -3992,7 +3992,7 @@ indobert,False,2,L1,487,penipuan,penipuan
 indobert,False,2,L1,491,penipuan,penipuan
 indobert,False,2,L1,493,penipuan,penipuan
 indobert,False,2,L1,494,penipuan,penipuan
-indobert,False,2,L1,502,penipuan,penipuan
+indobert,False,2,L1,502,penipuan,promo
 indobert,False,2,L1,508,penipuan,penipuan
 indobert,False,2,L1,510,penipuan,penipuan
 indobert,False,2,L1,512,penipuan,penipuan
@@ -4000,7 +4000,7 @@ indobert,False,2,L1,519,penipuan,penipuan
 indobert,False,2,L1,521,penipuan,penipuan
 indobert,False,2,L1,524,penipuan,penipuan
 indobert,False,2,L1,525,penipuan,penipuan
-indobert,False,2,L1,535,penipuan,penipuan
+indobert,False,2,L1,535,penipuan,normal
 indobert,False,2,L1,545,penipuan,penipuan
 indobert,False,2,L1,546,penipuan,penipuan
 indobert,False,2,L1,551,penipuan,penipuan
@@ -4160,7 +4160,7 @@ indobert,False,2,L2,181,promo,promo
 indobert,False,2,L2,183,promo,promo
 indobert,False,2,L2,188,promo,promo
 indobert,False,2,L2,190,promo,normal
-indobert,False,2,L2,197,promo,penipuan
+indobert,False,2,L2,197,promo,normal
 indobert,False,2,L2,202,promo,penipuan
 indobert,False,2,L2,210,promo,promo
 indobert,False,2,L2,217,promo,promo
@@ -4178,7 +4178,7 @@ indobert,False,2,L2,276,penipuan,promo
 indobert,False,2,L2,278,penipuan,penipuan
 indobert,False,2,L2,279,penipuan,penipuan
 indobert,False,2,L2,287,penipuan,penipuan
-indobert,False,2,L2,295,penipuan,penipuan
+indobert,False,2,L2,295,penipuan,normal
 indobert,False,2,L2,302,penipuan,penipuan
 indobert,False,2,L2,305,penipuan,penipuan
 indobert,False,2,L2,315,penipuan,penipuan
@@ -4220,7 +4220,7 @@ indobert,False,2,L2,487,penipuan,penipuan
 indobert,False,2,L2,491,penipuan,penipuan
 indobert,False,2,L2,493,penipuan,penipuan
 indobert,False,2,L2,494,penipuan,penipuan
-indobert,False,2,L2,502,penipuan,penipuan
+indobert,False,2,L2,502,penipuan,normal
 indobert,False,2,L2,508,penipuan,penipuan
 indobert,False,2,L2,510,penipuan,penipuan
 indobert,False,2,L2,512,penipuan,penipuan
@@ -4228,7 +4228,7 @@ indobert,False,2,L2,519,penipuan,penipuan
 indobert,False,2,L2,521,penipuan,penipuan
 indobert,False,2,L2,524,penipuan,penipuan
 indobert,False,2,L2,525,penipuan,penipuan
-indobert,False,2,L2,535,penipuan,penipuan
+indobert,False,2,L2,535,penipuan,normal
 indobert,False,2,L2,545,penipuan,penipuan
 indobert,False,2,L2,546,penipuan,penipuan
 indobert,False,2,L2,551,penipuan,penipuan
@@ -4297,7 +4297,7 @@ indobert,False,2,L2,886,normal,normal
 indobert,False,2,L2,888,normal,normal
 indobert,False,2,L2,893,normal,normal
 indobert,False,2,L2,894,normal,normal
-indobert,False,2,L2,895,normal,promo
+indobert,False,2,L2,895,normal,normal
 indobert,False,2,L2,898,normal,normal
 indobert,False,2,L2,901,normal,normal
 indobert,False,2,L2,906,normal,normal
@@ -4388,7 +4388,7 @@ indobert,False,2,L3,181,promo,promo
 indobert,False,2,L3,183,promo,promo
 indobert,False,2,L3,188,promo,promo
 indobert,False,2,L3,190,promo,penipuan
-indobert,False,2,L3,197,promo,penipuan
+indobert,False,2,L3,197,promo,promo
 indobert,False,2,L3,202,promo,penipuan
 indobert,False,2,L3,210,promo,promo
 indobert,False,2,L3,217,promo,promo
@@ -4413,7 +4413,7 @@ indobert,False,2,L3,315,penipuan,penipuan
 indobert,False,2,L3,316,penipuan,penipuan
 indobert,False,2,L3,322,penipuan,penipuan
 indobert,False,2,L3,324,penipuan,penipuan
-indobert,False,2,L3,328,penipuan,normal
+indobert,False,2,L3,328,penipuan,promo
 indobert,False,2,L3,341,penipuan,penipuan
 indobert,False,2,L3,350,penipuan,penipuan
 indobert,False,2,L3,353,penipuan,penipuan
@@ -4456,7 +4456,7 @@ indobert,False,2,L3,519,penipuan,penipuan
 indobert,False,2,L3,521,penipuan,penipuan
 indobert,False,2,L3,524,penipuan,penipuan
 indobert,False,2,L3,525,penipuan,penipuan
-indobert,False,2,L3,535,penipuan,penipuan
+indobert,False,2,L3,535,penipuan,normal
 indobert,False,2,L3,545,penipuan,penipuan
 indobert,False,2,L3,546,penipuan,penipuan
 indobert,False,2,L3,551,penipuan,penipuan
@@ -4634,7 +4634,7 @@ indobert,True,2,clean,276,penipuan,promo
 indobert,True,2,clean,278,penipuan,penipuan
 indobert,True,2,clean,279,penipuan,penipuan
 indobert,True,2,clean,287,penipuan,penipuan
-indobert,True,2,clean,295,penipuan,promo
+indobert,True,2,clean,295,penipuan,penipuan
 indobert,True,2,clean,302,penipuan,penipuan
 indobert,True,2,clean,305,penipuan,penipuan
 indobert,True,2,clean,315,penipuan,penipuan
@@ -4654,7 +4654,7 @@ indobert,True,2,clean,372,penipuan,penipuan
 indobert,True,2,clean,376,penipuan,penipuan
 indobert,True,2,clean,377,penipuan,penipuan
 indobert,True,2,clean,384,penipuan,penipuan
-indobert,True,2,clean,385,penipuan,penipuan
+indobert,True,2,clean,385,penipuan,normal
 indobert,True,2,clean,392,penipuan,penipuan
 indobert,True,2,clean,398,penipuan,penipuan
 indobert,True,2,clean,401,penipuan,penipuan
@@ -4802,7 +4802,7 @@ indobert,True,2,clean,1118,normal,normal
 indobert,True,2,clean,1120,normal,normal
 indobert,True,2,clean,1130,normal,normal
 indobert,True,2,clean,1136,normal,normal
-indobert,True,2,clean,1141,normal,normal
+indobert,True,2,clean,1141,normal,penipuan
 indobert,True,2,L1,6,promo,promo
 indobert,True,2,L1,15,promo,promo
 indobert,True,2,L1,16,promo,promo
@@ -4862,7 +4862,7 @@ indobert,True,2,L1,276,penipuan,promo
 indobert,True,2,L1,278,penipuan,penipuan
 indobert,True,2,L1,279,penipuan,penipuan
 indobert,True,2,L1,287,penipuan,penipuan
-indobert,True,2,L1,295,penipuan,promo
+indobert,True,2,L1,295,penipuan,penipuan
 indobert,True,2,L1,302,penipuan,penipuan
 indobert,True,2,L1,305,penipuan,penipuan
 indobert,True,2,L1,315,penipuan,penipuan
@@ -4882,7 +4882,7 @@ indobert,True,2,L1,372,penipuan,penipuan
 indobert,True,2,L1,376,penipuan,penipuan
 indobert,True,2,L1,377,penipuan,penipuan
 indobert,True,2,L1,384,penipuan,penipuan
-indobert,True,2,L1,385,penipuan,penipuan
+indobert,True,2,L1,385,penipuan,normal
 indobert,True,2,L1,392,penipuan,penipuan
 indobert,True,2,L1,398,penipuan,penipuan
 indobert,True,2,L1,401,penipuan,penipuan
@@ -5030,7 +5030,7 @@ indobert,True,2,L1,1118,normal,normal
 indobert,True,2,L1,1120,normal,normal
 indobert,True,2,L1,1130,normal,normal
 indobert,True,2,L1,1136,normal,normal
-indobert,True,2,L1,1141,normal,normal
+indobert,True,2,L1,1141,normal,penipuan
 indobert,True,2,L2,6,promo,promo
 indobert,True,2,L2,15,promo,promo
 indobert,True,2,L2,16,promo,promo
@@ -5090,7 +5090,7 @@ indobert,True,2,L2,276,penipuan,promo
 indobert,True,2,L2,278,penipuan,penipuan
 indobert,True,2,L2,279,penipuan,penipuan
 indobert,True,2,L2,287,penipuan,penipuan
-indobert,True,2,L2,295,penipuan,normal
+indobert,True,2,L2,295,penipuan,penipuan
 indobert,True,2,L2,302,penipuan,penipuan
 indobert,True,2,L2,305,penipuan,penipuan
 indobert,True,2,L2,315,penipuan,penipuan
@@ -5110,7 +5110,7 @@ indobert,True,2,L2,372,penipuan,penipuan
 indobert,True,2,L2,376,penipuan,penipuan
 indobert,True,2,L2,377,penipuan,penipuan
 indobert,True,2,L2,384,penipuan,penipuan
-indobert,True,2,L2,385,penipuan,penipuan
+indobert,True,2,L2,385,penipuan,normal
 indobert,True,2,L2,392,penipuan,penipuan
 indobert,True,2,L2,398,penipuan,penipuan
 indobert,True,2,L2,401,penipuan,penipuan
@@ -5258,9 +5258,9 @@ indobert,True,2,L2,1118,normal,normal
 indobert,True,2,L2,1120,normal,normal
 indobert,True,2,L2,1130,normal,normal
 indobert,True,2,L2,1136,normal,normal
-indobert,True,2,L2,1141,normal,normal
+indobert,True,2,L2,1141,normal,penipuan
 indobert,True,2,L3,6,promo,promo
-indobert,True,2,L3,15,promo,promo
+indobert,True,2,L3,15,promo,penipuan
 indobert,True,2,L3,16,promo,promo
 indobert,True,2,L3,26,promo,promo
 indobert,True,2,L3,31,promo,promo
@@ -5306,7 +5306,7 @@ indobert,True,2,L3,210,promo,promo
 indobert,True,2,L3,217,promo,promo
 indobert,True,2,L3,220,promo,promo
 indobert,True,2,L3,224,promo,promo
-indobert,True,2,L3,225,promo,promo
+indobert,True,2,L3,225,promo,normal
 indobert,True,2,L3,242,penipuan,penipuan
 indobert,True,2,L3,248,penipuan,penipuan
 indobert,True,2,L3,250,penipuan,penipuan
@@ -5439,7 +5439,7 @@ indobert,True,2,L3,893,normal,normal
 indobert,True,2,L3,894,normal,normal
 indobert,True,2,L3,895,normal,normal
 indobert,True,2,L3,898,normal,normal
-indobert,True,2,L3,901,normal,promo
+indobert,True,2,L3,901,normal,normal
 indobert,True,2,L3,906,normal,normal
 indobert,True,2,L3,907,normal,normal
 indobert,True,2,L3,909,normal,normal
@@ -5486,7 +5486,7 @@ indobert,True,2,L3,1118,normal,normal
 indobert,True,2,L3,1120,normal,normal
 indobert,True,2,L3,1130,normal,normal
 indobert,True,2,L3,1136,normal,normal
-indobert,True,2,L3,1141,normal,normal
+indobert,True,2,L3,1141,normal,penipuan
 indobert,False,3,clean,4,promo,promo
 indobert,False,3,clean,10,promo,promo
 indobert,False,3,clean,27,promo,promo
@@ -5729,7 +5729,7 @@ indobert,False,3,L1,66,promo,promo
 indobert,False,3,L1,73,promo,promo
 indobert,False,3,L1,82,promo,promo
 indobert,False,3,L1,85,promo,promo
-indobert,False,3,L1,93,promo,promo
+indobert,False,3,L1,93,promo,penipuan
 indobert,False,3,L1,95,promo,promo
 indobert,False,3,L1,97,promo,promo
 indobert,False,3,L1,99,promo,promo
@@ -5796,7 +5796,7 @@ indobert,False,3,L1,346,penipuan,penipuan
 indobert,False,3,L1,357,penipuan,penipuan
 indobert,False,3,L1,369,penipuan,penipuan
 indobert,False,3,L1,371,penipuan,penipuan
-indobert,False,3,L1,375,penipuan,promo
+indobert,False,3,L1,375,penipuan,penipuan
 indobert,False,3,L1,378,penipuan,penipuan
 indobert,False,3,L1,382,penipuan,penipuan
 indobert,False,3,L1,387,penipuan,penipuan
@@ -5824,7 +5824,7 @@ indobert,False,3,L1,530,penipuan,penipuan
 indobert,False,3,L1,531,penipuan,penipuan
 indobert,False,3,L1,532,penipuan,penipuan
 indobert,False,3,L1,540,penipuan,penipuan
-indobert,False,3,L1,541,penipuan,promo
+indobert,False,3,L1,541,penipuan,penipuan
 indobert,False,3,L1,544,penipuan,penipuan
 indobert,False,3,L1,548,penipuan,penipuan
 indobert,False,3,L1,555,penipuan,penipuan
@@ -5957,7 +5957,7 @@ indobert,False,3,L2,66,promo,promo
 indobert,False,3,L2,73,promo,promo
 indobert,False,3,L2,82,promo,promo
 indobert,False,3,L2,85,promo,promo
-indobert,False,3,L2,93,promo,promo
+indobert,False,3,L2,93,promo,penipuan
 indobert,False,3,L2,95,promo,promo
 indobert,False,3,L2,97,promo,promo
 indobert,False,3,L2,99,promo,promo
@@ -6004,7 +6004,7 @@ indobert,False,3,L2,277,penipuan,penipuan
 indobert,False,3,L2,280,penipuan,promo
 indobert,False,3,L2,284,penipuan,penipuan
 indobert,False,3,L2,289,penipuan,promo
-indobert,False,3,L2,293,penipuan,normal
+indobert,False,3,L2,293,penipuan,promo
 indobert,False,3,L2,294,penipuan,penipuan
 indobert,False,3,L2,297,penipuan,penipuan
 indobert,False,3,L2,298,penipuan,penipuan
@@ -6012,7 +6012,7 @@ indobert,False,3,L2,300,penipuan,penipuan
 indobert,False,3,L2,301,penipuan,penipuan
 indobert,False,3,L2,303,penipuan,penipuan
 indobert,False,3,L2,306,penipuan,penipuan
-indobert,False,3,L2,308,penipuan,normal
+indobert,False,3,L2,308,penipuan,promo
 indobert,False,3,L2,312,penipuan,penipuan
 indobert,False,3,L2,314,penipuan,penipuan
 indobert,False,3,L2,330,penipuan,penipuan
@@ -6024,7 +6024,7 @@ indobert,False,3,L2,346,penipuan,penipuan
 indobert,False,3,L2,357,penipuan,penipuan
 indobert,False,3,L2,369,penipuan,penipuan
 indobert,False,3,L2,371,penipuan,penipuan
-indobert,False,3,L2,375,penipuan,normal
+indobert,False,3,L2,375,penipuan,promo
 indobert,False,3,L2,378,penipuan,penipuan
 indobert,False,3,L2,382,penipuan,penipuan
 indobert,False,3,L2,387,penipuan,penipuan
@@ -6041,7 +6041,7 @@ indobert,False,3,L2,454,penipuan,penipuan
 indobert,False,3,L2,462,penipuan,penipuan
 indobert,False,3,L2,469,penipuan,penipuan
 indobert,False,3,L2,475,penipuan,penipuan
-indobert,False,3,L2,477,penipuan,promo
+indobert,False,3,L2,477,penipuan,penipuan
 indobert,False,3,L2,481,penipuan,penipuan
 indobert,False,3,L2,492,penipuan,penipuan
 indobert,False,3,L2,513,penipuan,penipuan
@@ -6052,7 +6052,7 @@ indobert,False,3,L2,530,penipuan,penipuan
 indobert,False,3,L2,531,penipuan,penipuan
 indobert,False,3,L2,532,penipuan,penipuan
 indobert,False,3,L2,540,penipuan,penipuan
-indobert,False,3,L2,541,penipuan,promo
+indobert,False,3,L2,541,penipuan,penipuan
 indobert,False,3,L2,544,penipuan,penipuan
 indobert,False,3,L2,548,penipuan,penipuan
 indobert,False,3,L2,555,penipuan,penipuan
@@ -6151,7 +6151,7 @@ indobert,False,3,L2,1054,normal,promo
 indobert,False,3,L2,1061,normal,normal
 indobert,False,3,L2,1062,normal,normal
 indobert,False,3,L2,1070,normal,normal
-indobert,False,3,L2,1073,normal,normal
+indobert,False,3,L2,1073,normal,promo
 indobert,False,3,L2,1074,normal,normal
 indobert,False,3,L2,1078,normal,normal
 indobert,False,3,L2,1080,normal,promo
@@ -6884,7 +6884,7 @@ indobert,True,3,L2,139,promo,promo
 indobert,True,3,L2,140,promo,promo
 indobert,True,3,L2,147,promo,promo
 indobert,True,3,L2,150,promo,promo
-indobert,True,3,L2,156,promo,promo
+indobert,True,3,L2,156,promo,penipuan
 indobert,True,3,L2,160,promo,promo
 indobert,True,3,L2,161,promo,promo
 indobert,True,3,L2,162,promo,promo
@@ -6896,12 +6896,12 @@ indobert,True,3,L2,204,promo,promo
 indobert,True,3,L2,205,promo,promo
 indobert,True,3,L2,206,promo,promo
 indobert,True,3,L2,218,promo,promo
-indobert,True,3,L2,219,promo,penipuan
+indobert,True,3,L2,219,promo,promo
 indobert,True,3,L2,221,promo,promo
 indobert,True,3,L2,231,promo,promo
 indobert,True,3,L2,233,promo,promo
 indobert,True,3,L2,235,promo,promo
-indobert,True,3,L2,237,promo,promo
+indobert,True,3,L2,237,promo,penipuan
 indobert,True,3,L2,245,penipuan,penipuan
 indobert,True,3,L2,246,penipuan,penipuan
 indobert,True,3,L2,249,penipuan,promo
@@ -6964,7 +6964,7 @@ indobert,True,3,L2,530,penipuan,penipuan
 indobert,True,3,L2,531,penipuan,penipuan
 indobert,True,3,L2,532,penipuan,penipuan
 indobert,True,3,L2,540,penipuan,penipuan
-indobert,True,3,L2,541,penipuan,penipuan
+indobert,True,3,L2,541,penipuan,promo
 indobert,True,3,L2,544,penipuan,penipuan
 indobert,True,3,L2,548,penipuan,penipuan
 indobert,True,3,L2,555,penipuan,penipuan
@@ -7124,7 +7124,7 @@ indobert,True,3,L3,204,promo,promo
 indobert,True,3,L3,205,promo,promo
 indobert,True,3,L3,206,promo,promo
 indobert,True,3,L3,218,promo,promo
-indobert,True,3,L3,219,promo,penipuan
+indobert,True,3,L3,219,promo,promo
 indobert,True,3,L3,221,promo,promo
 indobert,True,3,L3,231,promo,promo
 indobert,True,3,L3,233,promo,promo
@@ -7335,7 +7335,7 @@ indobert,False,4,clean,107,promo,promo
 indobert,False,4,clean,111,promo,promo
 indobert,False,4,clean,116,promo,promo
 indobert,False,4,clean,122,promo,promo
-indobert,False,4,clean,128,promo,normal
+indobert,False,4,clean,128,promo,promo
 indobert,False,4,clean,130,promo,promo
 indobert,False,4,clean,143,promo,promo
 indobert,False,4,clean,144,promo,promo
@@ -7420,7 +7420,7 @@ indobert,False,4,clean,522,penipuan,penipuan
 indobert,False,4,clean,550,penipuan,penipuan
 indobert,False,4,clean,553,penipuan,penipuan
 indobert,False,4,clean,554,penipuan,penipuan
-indobert,False,4,clean,556,penipuan,normal
+indobert,False,4,clean,556,penipuan,penipuan
 indobert,False,4,clean,560,penipuan,penipuan
 indobert,False,4,clean,562,penipuan,penipuan
 indobert,False,4,clean,566,penipuan,penipuan
@@ -7816,7 +7816,7 @@ indobert,False,4,L2,229,promo,promo
 indobert,False,4,L2,232,promo,promo
 indobert,False,4,L2,234,promo,promo
 indobert,False,4,L2,239,penipuan,penipuan
-indobert,False,4,L2,243,penipuan,penipuan
+indobert,False,4,L2,243,penipuan,normal
 indobert,False,4,L2,253,penipuan,penipuan
 indobert,False,4,L2,258,penipuan,penipuan
 indobert,False,4,L2,260,penipuan,penipuan
@@ -7838,13 +7838,13 @@ indobert,False,4,L2,361,penipuan,penipuan
 indobert,False,4,L2,364,penipuan,penipuan
 indobert,False,4,L2,380,penipuan,penipuan
 indobert,False,4,L2,386,penipuan,penipuan
-indobert,False,4,L2,390,penipuan,penipuan
+indobert,False,4,L2,390,penipuan,normal
 indobert,False,4,L2,394,penipuan,penipuan
 indobert,False,4,L2,395,penipuan,penipuan
 indobert,False,4,L2,397,penipuan,penipuan
 indobert,False,4,L2,406,penipuan,penipuan
 indobert,False,4,L2,408,penipuan,penipuan
-indobert,False,4,L2,411,penipuan,penipuan
+indobert,False,4,L2,411,penipuan,normal
 indobert,False,4,L2,413,penipuan,penipuan
 indobert,False,4,L2,415,penipuan,penipuan
 indobert,False,4,L2,417,penipuan,penipuan
@@ -7865,8 +7865,8 @@ indobert,False,4,L2,471,penipuan,penipuan
 indobert,False,4,L2,474,penipuan,penipuan
 indobert,False,4,L2,479,penipuan,penipuan
 indobert,False,4,L2,480,penipuan,penipuan
-indobert,False,4,L2,488,penipuan,penipuan
-indobert,False,4,L2,490,penipuan,penipuan
+indobert,False,4,L2,488,penipuan,promo
+indobert,False,4,L2,490,penipuan,promo
 indobert,False,4,L2,497,penipuan,penipuan
 indobert,False,4,L2,506,penipuan,penipuan
 indobert,False,4,L2,509,penipuan,penipuan
@@ -8000,7 +8000,7 @@ indobert,False,4,L3,23,promo,promo
 indobert,False,4,L3,30,promo,promo
 indobert,False,4,L3,39,promo,promo
 indobert,False,4,L3,45,promo,promo
-indobert,False,4,L3,57,promo,promo
+indobert,False,4,L3,57,promo,penipuan
 indobert,False,4,L3,60,promo,promo
 indobert,False,4,L3,61,promo,promo
 indobert,False,4,L3,62,promo,promo
@@ -8016,10 +8016,10 @@ indobert,False,4,L3,101,promo,promo
 indobert,False,4,L3,102,promo,promo
 indobert,False,4,L3,103,promo,promo
 indobert,False,4,L3,107,promo,promo
-indobert,False,4,L3,111,promo,normal
+indobert,False,4,L3,111,promo,promo
 indobert,False,4,L3,116,promo,promo
 indobert,False,4,L3,122,promo,promo
-indobert,False,4,L3,128,promo,normal
+indobert,False,4,L3,128,promo,promo
 indobert,False,4,L3,130,promo,promo
 indobert,False,4,L3,143,promo,promo
 indobert,False,4,L3,144,promo,promo
@@ -8072,7 +8072,7 @@ indobert,False,4,L3,395,penipuan,penipuan
 indobert,False,4,L3,397,penipuan,penipuan
 indobert,False,4,L3,406,penipuan,penipuan
 indobert,False,4,L3,408,penipuan,penipuan
-indobert,False,4,L3,411,penipuan,normal
+indobert,False,4,L3,411,penipuan,penipuan
 indobert,False,4,L3,413,penipuan,penipuan
 indobert,False,4,L3,415,penipuan,penipuan
 indobert,False,4,L3,417,penipuan,penipuan
@@ -8093,8 +8093,8 @@ indobert,False,4,L3,471,penipuan,penipuan
 indobert,False,4,L3,474,penipuan,penipuan
 indobert,False,4,L3,479,penipuan,penipuan
 indobert,False,4,L3,480,penipuan,penipuan
-indobert,False,4,L3,488,penipuan,penipuan
-indobert,False,4,L3,490,penipuan,penipuan
+indobert,False,4,L3,488,penipuan,promo
+indobert,False,4,L3,490,penipuan,promo
 indobert,False,4,L3,497,penipuan,penipuan
 indobert,False,4,L3,506,penipuan,penipuan
 indobert,False,4,L3,509,penipuan,penipuan
@@ -8332,7 +8332,7 @@ indobert,True,4,clean,522,penipuan,penipuan
 indobert,True,4,clean,550,penipuan,penipuan
 indobert,True,4,clean,553,penipuan,penipuan
 indobert,True,4,clean,554,penipuan,penipuan
-indobert,True,4,clean,556,penipuan,normal
+indobert,True,4,clean,556,penipuan,penipuan
 indobert,True,4,clean,560,penipuan,penipuan
 indobert,True,4,clean,562,penipuan,penipuan
 indobert,True,4,clean,566,penipuan,penipuan
@@ -8560,7 +8560,7 @@ indobert,True,4,L1,522,penipuan,penipuan
 indobert,True,4,L1,550,penipuan,penipuan
 indobert,True,4,L1,553,penipuan,penipuan
 indobert,True,4,L1,554,penipuan,penipuan
-indobert,True,4,L1,556,penipuan,normal
+indobert,True,4,L1,556,penipuan,penipuan
 indobert,True,4,L1,560,penipuan,penipuan
 indobert,True,4,L1,562,penipuan,penipuan
 indobert,True,4,L1,566,penipuan,penipuan
@@ -8684,7 +8684,7 @@ indobert,True,4,L2,23,promo,promo
 indobert,True,4,L2,30,promo,promo
 indobert,True,4,L2,39,promo,promo
 indobert,True,4,L2,45,promo,promo
-indobert,True,4,L2,57,promo,promo
+indobert,True,4,L2,57,promo,penipuan
 indobert,True,4,L2,60,promo,promo
 indobert,True,4,L2,61,promo,promo
 indobert,True,4,L2,62,promo,promo
@@ -8777,7 +8777,7 @@ indobert,True,4,L2,471,penipuan,penipuan
 indobert,True,4,L2,474,penipuan,penipuan
 indobert,True,4,L2,479,penipuan,penipuan
 indobert,True,4,L2,480,penipuan,penipuan
-indobert,True,4,L2,488,penipuan,promo
+indobert,True,4,L2,488,penipuan,penipuan
 indobert,True,4,L2,490,penipuan,penipuan
 indobert,True,4,L2,497,penipuan,penipuan
 indobert,True,4,L2,506,penipuan,penipuan
@@ -8788,7 +8788,7 @@ indobert,True,4,L2,522,penipuan,penipuan
 indobert,True,4,L2,550,penipuan,penipuan
 indobert,True,4,L2,553,penipuan,penipuan
 indobert,True,4,L2,554,penipuan,penipuan
-indobert,True,4,L2,556,penipuan,normal
+indobert,True,4,L2,556,penipuan,penipuan
 indobert,True,4,L2,560,penipuan,penipuan
 indobert,True,4,L2,562,penipuan,penipuan
 indobert,True,4,L2,566,penipuan,penipuan
@@ -8912,7 +8912,7 @@ indobert,True,4,L3,23,promo,promo
 indobert,True,4,L3,30,promo,promo
 indobert,True,4,L3,39,promo,promo
 indobert,True,4,L3,45,promo,promo
-indobert,True,4,L3,57,promo,promo
+indobert,True,4,L3,57,promo,penipuan
 indobert,True,4,L3,60,promo,promo
 indobert,True,4,L3,61,promo,promo
 indobert,True,4,L3,62,promo,promo
@@ -9016,7 +9016,7 @@ indobert,True,4,L3,522,penipuan,penipuan
 indobert,True,4,L3,550,penipuan,penipuan
 indobert,True,4,L3,553,penipuan,penipuan
 indobert,True,4,L3,554,penipuan,penipuan
-indobert,True,4,L3,556,penipuan,normal
+indobert,True,4,L3,556,penipuan,penipuan
 indobert,True,4,L3,560,penipuan,penipuan
 indobert,True,4,L3,562,penipuan,penipuan
 indobert,True,4,L3,566,penipuan,penipuan

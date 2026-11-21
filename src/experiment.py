@@ -20,9 +20,9 @@ import pandas as pd
 from sklearn.metrics import accuracy_score, f1_score, recall_score
 
 try:
-    from .fixed_generator import SMSNormalizer 
+    from .obfuscation import SMSNormalizer
 except ImportError:
-    from fixed_generator import SMSNormalizer 
+    from obfuscation import SMSNormalizer
 
 FRAUD = "penipuan" # label value that marks a fraud SMS
 LABELS = ["normal", "penipuan", "promo"] # class order used when averaging F1

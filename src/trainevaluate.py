@@ -4,7 +4,10 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.decomposition import PCA
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import f1_score, recall_score
-from fixed_generator import SMSNormalizer
+try:
+    from .obfuscation import SMSNormalizer
+except ImportError:
+    from obfuscation import SMSNormalizer
 
 def evaluate_models():
     """

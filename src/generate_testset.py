@@ -2,9 +2,9 @@ import pandas as pd
 from pathlib import Path
 
 try:
-    from .fixed_generator import SMSObfuscator
+    from .obfuscation import SMSObfuscator
 except ImportError:
-    from fixed_generator import SMSObfuscator
+    from obfuscation import SMSObfuscator
 
 
 def generate_testset(input_path="dataset/processed/dataset_clean.csv", output_path="dataset/obfuscated_testset.csv"):

@@ -1,6 +1,6 @@
 ## File only meant for testing purposed, removed later on
 
-from obfuscation import SMSNormalizer
+from src.obfuscation import SMSNormalizer
 
 normalizer = SMSNormalizer()
 
