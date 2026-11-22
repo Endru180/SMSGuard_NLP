@@ -71,11 +71,16 @@ if __name__ == "__main__":
 
 @dataclass
 class PreprocessConfig:
+    """Basic cleaning options; obfuscation decoding belongs to SMSNormalizer.
+
+    Number modes apply only to recognized structured values: ``smart`` uses
+    typed tokens, ``blind`` uses __num__, and ``keep`` preserves the values.
+    Unclassified digits are always preserved because they may encode letters.
+    """
     strip_timestamp: bool = True
     mask_urls: bool = True
     number_mode: str = "smart"
     mask_year: bool = True
-    normalize_obfuscation: bool = True
     normalize_slang: bool = False
 
 
@@ -87,11 +92,18 @@ _URL = re.compile(r"(?:https?://|www\.)\S+|\b[\w-]+(?:\.[\w-]+)*\.(?:com|co\.id|
 _USSD = re.compile(r"\*\d+(?:\*\d+)*#")
 _PIN = re.compile(r"\b((?:pin|otp)(?:\s+(?:pemenang|undian|anda|hadiah))*)\s*[:;]?\s*(?=[a-z0-9]*\d)(?=[a-z0-9]*[a-z])[a-z0-9]{5,12}\b", re.I)
 _RP = re.compile(r"\brp\.?\s?\d+(?:[.,]\d+)*(?:\s?(?:rb|ribu|jt|juta|miliard|miliar|milyar)\b)?|\b\d+(?:[.,]\d+)*\s?(?:rb|ribu|jt|juta|miliard|miliar|milyar)\b", re.I)
-_PHONE = re.compile(r"(?<![\d.,])(?:\+?62|0)\d(?:[\s.\-]?\d){7,12}(?!\d)")
-_PCT = re.compile(r"\d+(?:[.,]\d+)?\s?%")
-_QUOTA = re.compile(r"\d+(?:[.,]\d+)?\s?(?:gb|mb|kb|tb)\b", re.I)
+_PHONE = re.compile(r"(?<![\w.,])(?:\+?62|0)\d(?:[\s.\-]?\d){7,12}(?!\w)")
+_PCT = re.compile(r"(?<!\w)\d+(?:[.,]\d+)?\s?%")
+_QUOTA = re.compile(r"(?<!\w)\d+(?:[.,]\d+)?\s?(?:gb|mb|kb|tb)\b", re.I)
 _YEAR = re.compile(r"\b20(?:1\d|2\d)\b")
-_NUM = re.compile(r"\d+(?:[.,]\d+)*")
+
+# Protect existing tokens and contact details before masking numeric values.
+_PROTECTED_TEXT = re.compile(
+    r"(?P<token>__[a-z][a-z0-9_]*__)"
+    r"|(?P<email>\b[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}\b)"
+    rf"|(?P<url>{_URL.pattern})",
+    re.IGNORECASE,
+)
 
 SLANG = {"yg": "yang", "dgn": "dengan", "utk": "untuk", "tdk": "tidak", "dpt": "dapat", "jgn": "jangan", "sdh": "sudah", "udh": "sudah", "blm": "belum", "krn": "karena", "tp": "tapi", "klo": "kalau", "kalo": "kalau", "gak": "tidak", "ga": "tidak", "nggak": "tidak", "hr": "hari", "sd": "sampai", "plg": "pelanggan", "dr": "dari", "dri": "dari", "hub": "hubungi", "no": "nomor", "nmr": "nomor", "rek": "rekening", "bpk": "bapak", "trims": "terima kasih", "thx": "terima kasih"}
 
@@ -108,46 +120,57 @@ _SYMBOL_IN_WORD = re.compile(r"(?<=[a-z])[*^~|+`](?=[a-z])")
 _UNITS = r"(?:hari|hr|jam|bln|bulan|mg|minggu|menit|detik|rb|ribu|jt|juta|gb|mb|sms|g)\b"
 _LEET_DIGIT = re.compile(rf"(?<=[a-z])[431057](?!{_UNITS})(?=[a-z])")
 _LEET_SYMBOL = re.compile(r"(?<=[a-z])[@$](?=[a-z])")
-_LEET_MAP = str.maketrans({"4": "a", "3": "e", "1": "i", "0": "o", "5": "s", "7": "t", "@": "a", "$": "s"})
 _ELONGATION = re.compile(r"([a-z])\1{2,}")
 
 
 def normalize_unicode(text: str) -> str:
+    """Normalize a copy for feature detection; clean_text does not call this."""
     text = _ZERO_WIDTH.sub("", text)
     text = unicodedata.normalize("NFKC", text).lower().translate(_HOMOGLYPHS)
     text = unicodedata.normalize("NFKD", text)
     return "".join(c for c in text if not unicodedata.combining(c))
 
 
-def deobfuscate_letters(text: str) -> str:
-    text = _SPACED.sub(lambda m: re.sub(r"[\s.\-*]", "", m.group()), text)
-    text = _SYMBOL_IN_WORD.sub("", text)
-    text = _LEET_DIGIT.sub(lambda m: m.group().translate(_LEET_MAP), text)
-    text = _LEET_SYMBOL.sub(lambda m: m.group().translate(_LEET_MAP), text)
-    return _ELONGATION.sub(r"\1\1", text)
+def _mask_structured_values(text: str, cfg: PreprocessConfig) -> str:
+    """Mask recognized values without replacing digits inside disguised words."""
+    if cfg.number_mode == "keep":
+        return text
+
+    def token(smart_token):
+        return T_NUM if cfg.number_mode == "blind" else smart_token
+
+    text = _USSD.sub(token(T_USSD), text)
+    text = _PIN.sub(lambda match: match.group(1) + token(T_PIN), text)
+    for pattern, replacement in (
+        (_RP, T_RP), (_PHONE, T_PHONE), (_PCT, T_PCT), (_QUOTA, T_QUOTA),
+    ):
+        text = pattern.sub(token(replacement), text)
+    if cfg.mask_year:
+        text = _YEAR.sub(token(T_YEAR), text)
+    return text
 
 
 def clean_text(text: str, cfg: PreprocessConfig | None = None) -> str:
+    """Prepare SMS text without decoding or discarding obfuscation characters.
+
+    Lowercase, remove a leading timestamp, mask recognized structured values,
+    and standardize whitespace. Preserve Unicode lookalikes, repetitions,
+    letter spacing, separators, and unclassified digits for SMSNormalizer.
+    """
     cfg = cfg or PreprocessConfig()
-    text = normalize_unicode(str(text)) if cfg.normalize_obfuscation else str(text).lower()
+    if cfg.number_mode not in ("smart", "blind", "keep"):
+        raise ValueError("number_mode must be 'smart', 'blind', or 'keep'.")
+    text = str(text).lower()
     if cfg.strip_timestamp:
         text = _TIMESTAMP.sub("", text)
-    if cfg.mask_urls:
-        text = _URL.sub(T_URL, text)
-    if cfg.number_mode == "smart":
-        text = _USSD.sub(T_USSD, text)
-        text = _PIN.sub(lambda m: m.group(1) + T_PIN, text)
-        text = _RP.sub(T_RP, text)
-        text = _PHONE.sub(T_PHONE, text)
-        text = _PCT.sub(T_PCT, text)
-        text = _QUOTA.sub(T_QUOTA, text)
-        if cfg.mask_year:
-            text = _YEAR.sub(T_YEAR, text)
-    if cfg.normalize_obfuscation:
-        text = deobfuscate_letters(text)
-    if cfg.number_mode in ("smart", "blind"):
-        text = _NUM.sub(T_NUM, text)
-    text = re.sub(r"[^a-z0-9_\s]" if cfg.number_mode == "keep" else r"[^a-z_\s]", " ", text)
+    parts = []
+    start = 0
+    for match in _PROTECTED_TEXT.finditer(text):
+        parts.append(_mask_structured_values(text[start:match.start()], cfg))
+        parts.append(T_URL if match.lastgroup == "url" and cfg.mask_urls else match.group())
+        start = match.end()
+    parts.append(_mask_structured_values(text[start:], cfg))
+    text = "".join(parts)
     text = re.sub(r"\s+", " ", text).strip()
     if cfg.normalize_slang:
         text = " ".join(SLANG.get(word, word) for word in text.split())

@@ -52,7 +52,11 @@ def _validate_testset(folds, obf):
 def _input_signature(folds_path, test_path):
     """Invalidate saved folds when data, normalization, or evaluation changes."""
     digest = hashlib.sha256()
-    for path in (folds_path, test_path, __file__, Path(__file__).with_name("obfuscation.py")):
+    for path in (
+        folds_path, test_path, __file__,
+        Path(__file__).with_name("obfuscation.py"),
+        Path(__file__).with_name("preprocess.py"),
+    ):
         contents = Path(path).read_bytes()
         digest.update(len(contents).to_bytes(8, "big"))
         digest.update(contents)
