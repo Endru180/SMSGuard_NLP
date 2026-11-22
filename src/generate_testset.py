@@ -2,14 +2,14 @@ import pandas as pd
 from pathlib import Path
 
 try:
-    from .obfuscation import SMSObfuscator
+    from .obfuscation import OBFUSCATION_LEVELS, SMSObfuscator
 except ImportError:
-    from obfuscation import SMSObfuscator
+    from obfuscation import OBFUSCATION_LEVELS, SMSObfuscator
 
 
 def generate_testset(input_path="dataset/processed/dataset_clean.csv", output_path="dataset/obfuscated_testset.csv"):
     """
-    Generates synthetic obfuscated test evaluation sets for levels 1, 2, and 3.
+    Generate one synthetic variant per SMS for each obfuscation level (1–4).
     """
     input_path = Path(input_path)
     output_path = Path(output_path)
@@ -28,7 +28,7 @@ def generate_testset(input_path="dataset/processed/dataset_clean.csv", output_pa
         orig_text = row['text_clean']
         label = row['label']
         
-        for level in [1, 2, 3]:
+        for level in OBFUSCATION_LEVELS:
             obf_text = obfuscator.obfuscate_level(orig_text, level=level)
             records.append({
                 'original_idx': idx,
@@ -41,7 +41,7 @@ def generate_testset(input_path="dataset/processed/dataset_clean.csv", output_pa
     df_obf = pd.DataFrame(records)
     output_path.parent.mkdir(parents=True, exist_ok=True)
     df_obf.to_csv(output_path, index=False)
-    print(f"Obfuscated testset (Levels 1-3) saved to {output_path}!")
+    print(f"Obfuscated testset (Levels 1-4) saved to {output_path}!")
     return df_obf
 
 if __name__ == "__main__":

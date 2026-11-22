@@ -3,14 +3,17 @@
 Run from the repo root:
     python src/run_tfidf.py
 
-This file only defines the model. The folds, the four evaluated systems and the
+This file only defines the model. The folds, clean and level 1–4 test sets, and the
 metrics are handled by run_experiment (see experiment.py).
 """
 from sklearn.feature_extraction.text import TfidfVectorizer # turns each SMS into TF-IDF weights (decimal numbers, not learned embeddings)
 from sklearn.linear_model import LogisticRegression # The main classifier
 from sklearn.pipeline import make_pipeline # assembling the vectorizer and the classifier into a single "production pipeline"
 
-from experiment import run_experiment
+try:
+    from .experiment import run_experiment
+except ImportError:
+    from experiment import run_experiment
 
 def tfidf_lr_fit_predict(train_texts, train_labels, test_sets):
     # Vocabulary, IDF weights and classifier are all learned from the training folds only.

@@ -13,6 +13,7 @@ correctly detected fraud SMS that escape after obfuscation). Results are written
 
 Usage: run from the repo root via run_tfidf.py or run_indobert.py (see notebooks/04_modelling_colab.ipynb).
 """
+import hashlib
 from pathlib import Path
 
 import numpy as np
@@ -20,13 +21,42 @@ import pandas as pd
 from sklearn.metrics import accuracy_score, f1_score, recall_score
 
 try:
-    from .obfuscation import SMSNormalizer
+    from .obfuscation import OBFUSCATION_LEVELS, SMSNormalizer
 except ImportError:
-    from obfuscation import SMSNormalizer
+    from obfuscation import OBFUSCATION_LEVELS, SMSNormalizer
 
 FRAUD = "penipuan" # label value that marks a fraud SMS
 LABELS = ["normal", "penipuan", "promo"] # class order used when averaging F1
-LEVELS = (1, 2, 3) # obfuscation levels 1 (mild) to 3 (strong)
+LEVELS = OBFUSCATION_LEVELS  # Level 4 is the all-word stress test.
+
+
+def _validate_testset(folds, obf):
+    """Require one correctly labelled variant per original SMS and level."""
+    required = {"original_idx", "level", "text_obfuscated", "label"}
+    missing = required - set(obf.columns)
+    if missing:
+        raise ValueError(f"Test set is missing columns: {sorted(missing)}")
+    for level in LEVELS:
+        variants = obf[obf["level"] == level]
+        if (variants["original_idx"].duplicated().any()
+                or set(variants["original_idx"]) != set(folds.index)):
+            raise ValueError(
+                f"Level {level} must contain exactly one variant per original SMS. "
+                "Regenerate the test set: python -m src.generate_testset"
+            )
+        labels = variants.set_index("original_idx")["label"].reindex(folds.index)
+        if not labels.equals(folds["label"]):
+            raise ValueError(f"Level {level} labels do not match the folds dataset.")
+
+
+def _input_signature(folds_path, test_path):
+    """Invalidate saved folds when data, normalization, or evaluation changes."""
+    digest = hashlib.sha256()
+    for path in (folds_path, test_path, __file__, Path(__file__).with_name("obfuscation.py")):
+        contents = Path(path).read_bytes()
+        digest.update(len(contents).to_bytes(8, "big"))
+        digest.update(contents)
+    return digest.hexdigest()
 
 def _scores(y_true, y_pred):
     return {
@@ -59,6 +89,8 @@ def run_experiment(
     # =============== STEP 1: Load data and normalize all texts once ===============
     folds = pd.read_csv(folds_path) 
     obf = pd.read_csv(test_path) 
+    _validate_testset(folds, obf)
+    signature = _input_signature(folds_path, test_path)
     norm = SMSNormalizer() 
     # Normalize every text once up front; each fold then reuses the result.
     folds["text_norm"] = folds["text_clean"].apply(norm.normalize) 
@@ -74,7 +106,9 @@ def run_experiment(
     for k in (only_folds if only_folds is not None else sorted(folds["fold"].unique())):
         part = out / f"{model_name}_fold{k}.csv" # one result file per fold, so an interrupted run can resume
         preds_part = out / f"{model_name}_preds_fold{k}.csv" # the predictions of this fold (saved before "part", see STEP 5.3)
-        if resume and part.exists() and preds_part.exists(): # resume: reuse finished folds (only if BOTH files exist, so a fold finished by older code is recomputed). Delete results/*_fold*.csv after changing code or data, otherwise stale results are reused
+        signature_part = out / f"{model_name}_fold{k}.sha256"
+        if (resume and part.exists() and preds_part.exists()
+                and signature_part.exists() and signature_part.read_text() == signature):
             rows.extend(pd.read_csv(part).to_dict("records")) # extend (not append): rows must stay a flat list of dicts for pd.DataFrame
             pred_rows.extend(pd.read_csv(preds_part).to_dict("records"))
             print(f"[{model_name}] fold {k} loaded from {part.name} (skipped)") 
@@ -95,7 +129,7 @@ def run_experiment(
             tcol = "text_norm" if with_norm else "text_clean" 
             ocol = "text_obf_norm" if with_norm else "text_obfuscated" 
 
-            test_sets = {"clean": list(val[tcol])} # build the four test sets: "clean" = original (non-obfuscated) validation texts
+            test_sets = {"clean": list(val[tcol])} # Clean messages plus levels 1–4.
             for lv in LEVELS:
                 test_sets[f"L{lv}"] = list(obf_val.loc[obf_val["level"] == lv, ocol]) # Select the pre-generated obfuscated texts of this level (created by generate_testset.py)
 
@@ -118,7 +152,7 @@ def run_experiment(
             )
             fold_preds.extend(_prediction_rows(model_name, with_norm, k, "clean", val.index, val["label"], preds["clean"]))
 
-            # =============== STEP 5.2: On the OBFUSCATED dataset (obfuscation level 1-3), how is the performance? ===============
+            # =============== STEP 5.2: Evaluate obfuscation levels 1–4 ===============
             ok_fraud = val.index[(val["label"] == FRAUD) & (clean_pred == FRAUD)] # Fraud SMS the model already detects when clean. This is the ASR denominator: SMS that were already missed are not blamed on obfuscation
 
             for lv in LEVELS:
@@ -144,6 +178,7 @@ def run_experiment(
         # =============== STEP 5.3: Then save the result ===============
         pd.DataFrame(fold_preds).to_csv(preds_part, index=False) # Predictions first, results second: "part" is the marker that the fold is finished
         pd.DataFrame(fold_rows).to_csv(part, index=False) # Saved only after both systems finish, so a resumed run never loads a half-done fold
+        signature_part.write_text(signature)
         rows.extend(fold_rows) 
         pred_rows.extend(fold_preds)
         print(f"[{model_name}] fold {k} done")
