@@ -1,0 +1,22 @@
+[
+  {
+    "model": "baseline",
+    "normalization": "off",
+    "test_set": "clean",
+    "macro_f1": null,
+    "fraud_recall": null,
+    "delta_f1": null,
+    "asr": null,
+    "status": "pending"
+  },
+  {
+    "model": "baseline",
+    "normalization": "on",
+    "test_set": "clean",
+    "macro_f1": null,
+    "fraud_recall": null,
+    "delta_f1": null,
+    "asr": null,
+    "status": "pending"
+  }
+]
