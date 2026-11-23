@@ -8,7 +8,7 @@ Per fold we fine-tune twice: once on clean text ("without normalizer") and once 
 normalized text ("with normalizer"). Finished folds are saved to results/ and skipped
 on re-run, so a Colab disconnect does not lose work.
 
-This file only defines the model. The folds, the four evaluated systems and the
+This file only defines the model. The folds, clean and level 1–4 test sets, and the
 metrics are handled by run_experiment (see experiment.py).
 """
 # =============== STEP 1: Defining the dependencies ===============
@@ -24,7 +24,10 @@ from transformers import (
     get_linear_schedule_with_warmup,
 )
 
-from experiment import LABELS, run_experiment
+try:
+    from .experiment import LABELS, run_experiment
+except ImportError:
+    from experiment import LABELS, run_experiment
 
 MODEL_NAME = "indobenchmark/indobert-base-p1"  # IndoBERT (IndoNLU, Wilie et al.)
 # MAX_LEN: SMS longer than 128 tokens are cut. BATCH_SIZE: SMS per training step.

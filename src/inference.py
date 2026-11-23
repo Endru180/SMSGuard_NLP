@@ -12,10 +12,10 @@ from pathlib import Path
 import joblib
 
 try:
-    from .fixed_generator import SMSNormalizer
+    from .obfuscation import SMSNormalizer
     from .preprocess import clean_text
 except ImportError:
-    from fixed_generator import SMSNormalizer
+    from obfuscation import SMSNormalizer
     from preprocess import clean_text
 
 DEFAULT_MODEL = Path(__file__).resolve().parent.parent / "models" / "tfidf_lr.joblib"

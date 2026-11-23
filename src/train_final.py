@@ -22,9 +22,9 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import make_pipeline
 
 try:
-    from .fixed_generator import SMSNormalizer
+    from .obfuscation import SMSNormalizer
 except ImportError:
-    from fixed_generator import SMSNormalizer
+    from obfuscation import SMSNormalizer
 
 FOLDS_PATH = "dataset/folds.csv"
 OUT_DIR = Path("models")

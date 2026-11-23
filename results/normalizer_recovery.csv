@@ -1,0 +1,5 @@
+level,disguised_sms,exact_recovery,token_recovery
+L1,554,0.711,0.982
+L2,612,0.773,0.985
+L3,612,0.206,0.941
+L4,1142,0.002,0.435

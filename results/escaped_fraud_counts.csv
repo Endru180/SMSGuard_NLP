@@ -1,13 +1,17 @@
 model,normalizer,level,clean_correct_fraud,escaped,asr_pooled
-TF-IDF + LR,False,L1,311,2,0.0064
-TF-IDF + LR,False,L2,311,4,0.0129
-TF-IDF + LR,False,L3,311,4,0.0129
-TF-IDF + LR,True,L1,311,0,0.0
-TF-IDF + LR,True,L2,311,1,0.0032
-TF-IDF + LR,True,L3,311,0,0.0
-IndoBERT,False,L1,315,5,0.0159
-IndoBERT,False,L2,315,7,0.0222
-IndoBERT,False,L3,315,4,0.0127
-IndoBERT,True,L1,316,0,0.0
-IndoBERT,True,L2,316,3,0.0095
-IndoBERT,True,L3,316,0,0.0
+TF-IDF + LR,False,L1,309,8,0.0259
+TF-IDF + LR,False,L2,309,8,0.0259
+TF-IDF + LR,False,L3,309,8,0.0259
+TF-IDF + LR,False,L4,309,47,0.1521
+TF-IDF + LR,True,L1,309,0,0.0
+TF-IDF + LR,True,L2,309,1,0.0032
+TF-IDF + LR,True,L3,309,2,0.0065
+TF-IDF + LR,True,L4,309,9,0.0291
+IndoBERT,False,L1,315,4,0.0127
+IndoBERT,False,L2,315,6,0.019
+IndoBERT,False,L3,315,6,0.019
+IndoBERT,False,L4,315,111,0.3524
+IndoBERT,True,L1,317,0,0.0
+IndoBERT,True,L2,317,1,0.0032
+IndoBERT,True,L3,317,2,0.0063
+IndoBERT,True,L4,317,2,0.0063
