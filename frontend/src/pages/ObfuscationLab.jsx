@@ -52,7 +52,8 @@ export default function ObfuscationLab() {
       <h1 className="text-3xl font-bold mb-2">Obfuscation Lab</h1>
       <p className="text-gray-400 mb-8 max-w-3xl">
         See how scammers disguise messages and whether our normalizer can catch
-        them. Numeric tokens (PINs, phone numbers) are never changed.
+        them. Levels 1-3 disguise only suspicious keywords; level 4 disguises
+        every word.
       </p>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -89,7 +90,7 @@ export default function ObfuscationLab() {
               Obfuscation Level:
             </label>
             <div className="flex gap-2">
-              {[1, 2, 3].map((lvl) => (
+              {[1, 2, 3, 4].map((lvl) => (
                 <button
                   key={lvl}
                   onClick={() => setLevel(lvl)}

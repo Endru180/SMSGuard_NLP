@@ -35,7 +35,7 @@ export default function Method() {
       <section>
         <h1 className="text-4xl font-bold mb-4">How It Works</h1>
         <p className="text-gray-300 text-lg">
-          SMS-Guard uses a six-step pipeline to clean disguised text and
+          SMS-Guard uses a five-step pipeline to clean disguised text and
           classify it using Natural Language Processing (NLP).
         </p>
       </section>
@@ -75,11 +75,14 @@ export default function Method() {
 
       <section>
         <h2 className="text-2xl font-bold mb-4 text-[#ff6b35]">
-          The 8 Normalization Rules
+          The 6 Normalization Rules
         </h2>
         <p className="text-gray-300 mb-4">
-          The normalizer processes token by token. Order matters: we protect
-          numbers first before touching anything else.
+          The normalizer works on text that was already cleaned: lowercased,
+          with PINs, phone numbers, cash amounts and links replaced by typed
+          tokens such as __pin__. It rebuilds words from a list of 49
+          suspicious keywords, so words outside that list are only partly
+          decoded.
         </p>
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
@@ -95,82 +98,54 @@ export default function Method() {
                 <td className="p-3 border border-gray-700 font-bold text-[#ff6b35]">
                   1
                 </td>
-                <td className="p-3 border border-gray-700">Numeric Guard</td>
+                <td className="p-3 border border-gray-700">Protect structured values</td>
                 <td className="p-3 border border-gray-700 font-mono">
-                  PIN 94AD653 <span className="text-gray-500">(unchanged)</span>
+                  PIN 94AD653, Rp.45jt → __pin__, __rp__
                 </td>
               </tr>
               <tr className="bg-[#1e1e1e]">
                 <td className="p-3 border border-gray-700 font-bold text-[#ff6b35]">
                   2
                 </td>
-                <td className="p-3 border border-gray-700">
-                  Protected Tokens & URLs
-                </td>
+                <td className="p-3 border border-gray-700">Join spaced letters</td>
                 <td className="p-3 border border-gray-700 font-mono">
-                  4G, 5GB <span className="text-gray-500">(unchanged)</span>
+                  m e n a n g → menang
                 </td>
               </tr>
               <tr className="bg-[#2a2a2a]">
                 <td className="p-3 border border-gray-700 font-bold text-[#ff6b35]">
                   3
                 </td>
-                <td className="p-3 border border-gray-700">
-                  Symbols to Letters
-                </td>
+                <td className="p-3 border border-gray-700">Remove separators</td>
                 <td className="p-3 border border-gray-700 font-mono">
-                  sc@m → scam
+                  s.c.a.m → scam
                 </td>
               </tr>
               <tr className="bg-[#1e1e1e]">
                 <td className="p-3 border border-gray-700 font-bold text-[#ff6b35]">
                   4
                 </td>
-                <td className="p-3 border border-gray-700">
-                  Separator Removal
-                </td>
+                <td className="p-3 border border-gray-700">Decode symbols & leetspeak</td>
                 <td className="p-3 border border-gray-700 font-mono">
-                  s.c.a.m → scam
+                  sc@m → scam, gr4tis → gratis
                 </td>
               </tr>
               <tr className="bg-[#2a2a2a]">
                 <td className="p-3 border border-gray-700 font-bold text-[#ff6b35]">
                   5
                 </td>
-                <td className="p-3 border border-gray-700">
-                  Elongation Reduction
-                </td>
+                <td className="p-3 border border-gray-700">Shorten repeated letters</td>
                 <td className="p-3 border border-gray-700 font-mono">
-                  buruaaan → buruan
+                  gratiiis → gratis (only if the result is a known word)
                 </td>
               </tr>
               <tr className="bg-[#1e1e1e]">
                 <td className="p-3 border border-gray-700 font-bold text-[#ff6b35]">
                   6
                 </td>
-                <td className="p-3 border border-gray-700">
-                  Leetspeak Translation
-                </td>
+                <td className="p-3 border border-gray-700">Merge split words</td>
                 <td className="p-3 border border-gray-700 font-mono">
-                  gr4tis → gratis
-                </td>
-              </tr>
-              <tr className="bg-[#2a2a2a]">
-                <td className="p-3 border border-gray-700 font-bold text-[#ff6b35]">
-                  7
-                </td>
-                <td className="p-3 border border-gray-700">Slang Expansion</td>
-                <td className="p-3 border border-gray-700 font-mono">
-                  yg → yang, dri → dari
-                </td>
-              </tr>
-              <tr className="bg-[#1e1e1e]">
-                <td className="p-3 border border-gray-700 font-bold text-[#ff6b35]">
-                  8
-                </td>
-                <td className="p-3 border border-gray-700">Symbol Cleanup</td>
-                <td className="p-3 border border-gray-700 font-mono">
-                  gratis! → gratis
+                  gra tis → gratis (known words only)
                 </td>
               </tr>
             </tbody>
@@ -181,10 +156,12 @@ export default function Method() {
           <h4 className="font-bold text-white mb-1">Why protect numbers?</h4>
           <p className="text-sm text-gray-300">
             98.2% of Fraud messages in our dataset contain numbers (PINs, phone
-            numbers, cash amounts). If the normalizer accidentally alters a PIN
-            like <span className="font-mono text-white">94AD653</span> or a cash
-            amount like <span className="font-mono text-white">Rp.45jt</span>,
-            the model loses its strongest signal for detecting fraud.
+            numbers, cash amounts). The cleaning step replaces them with typed
+            tokens (<span className="font-mono text-white">__pin__</span>,{" "}
+            <span className="font-mono text-white">__rp__</span>,{" "}
+            <span className="font-mono text-white">__phone__</span>) before the
+            normalizer runs, so the normalizer cannot alter them and the model
+            still sees that a message contains a PIN or an amount.
           </p>
         </div>
       </section>

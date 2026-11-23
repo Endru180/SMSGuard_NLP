@@ -7,9 +7,10 @@ This model is meant for the web app. It is NOT evaluated here: it is trained on 
 SMS, so it has no held-out score. The scores reported in the paper/slides come from the
 5-fold cross-validation (run_tfidf.py / experiment.py), which uses the same settings.
 
-The model is trained on NORMALIZED text (the "with normalizer" system). At prediction
-time the app must therefore apply the same two steps first: clean_text, then
-SMSNormalizer. inference.py does this for you.
+Two models are saved, one for each system compared in the experiments:
+  tfidf_lr.joblib      trained on NORMALIZED text (clean_text + SMSNormalizer)  -> "with normalizer"
+  tfidf_lr_raw.joblib  trained on clean_text only                               -> "without normalizer"
+At prediction time the app must apply the same steps first. inference.py does this for you.
 """
 import json
 from pathlib import Path
@@ -30,33 +31,44 @@ FOLDS_PATH = "dataset/folds.csv"
 OUT_DIR = Path("models")
 
 
-def main():
-    df = pd.read_csv(FOLDS_PATH)
-    norm = SMSNormalizer()
-    # text_clean is the output of preprocess.clean_text; normalize it the same way
-    # run_experiment does for the "with normalizer" system.
-    texts = df["text_clean"].apply(norm.normalize).tolist()
-    labels = df["label"].tolist()
-
+def build_model():
     # Same settings as run_tfidf.py. If you change one, change the other too,
     # otherwise the app would use a different model than the one that was evaluated.
-    model = make_pipeline(
+    return make_pipeline(
         TfidfVectorizer(ngram_range=(1, 2), sublinear_tf=True),
         LogisticRegression(max_iter=1000, random_state=42),
     )
-    model.fit(texts, labels)
 
+
+def save(model, name, trained_on, n_train):
     OUT_DIR.mkdir(exist_ok=True)
-    joblib.dump(model, OUT_DIR / "tfidf_lr.joblib")
+    joblib.dump(model, OUT_DIR / f"{name}.joblib")
     meta = {
-        "model": "tfidf_lr",
-        "trained_on": "text_norm (clean_text + SMSNormalizer)",
-        "n_train": len(texts),
+        "model": name,
+        "trained_on": trained_on,
+        "n_train": n_train,
         "classes": [str(c) for c in model.classes_],
         "scikit_learn_version": sklearn.__version__,
     }
-    (OUT_DIR / "tfidf_lr_meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
-    print(f"saved {OUT_DIR / 'tfidf_lr.joblib'}  ({len(texts)} SMS, classes {meta['classes']})")
+    (OUT_DIR / f"{name}_meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
+    print(f"saved {OUT_DIR / (name + '.joblib')}  ({n_train} SMS, classes {meta['classes']})")
+
+
+def main():
+    df = pd.read_csv(FOLDS_PATH)
+    labels = df["label"].tolist()
+    norm = SMSNormalizer()
+
+    # text_clean is the output of preprocess.clean_text.
+    # "with normalizer": normalize it the same way run_experiment does.
+    texts_norm = df["text_clean"].apply(norm.normalize).tolist()
+    model = build_model().fit(texts_norm, labels)
+    save(model, "tfidf_lr", "text_norm (clean_text + SMSNormalizer)", len(texts_norm))
+
+    # "without normalizer": clean_text only.
+    texts_raw = df["text_clean"].tolist()
+    model_raw = build_model().fit(texts_raw, labels)
+    save(model_raw, "tfidf_lr_raw", "text_clean (clean_text only)", len(texts_raw))
 
 
 if __name__ == "__main__":
