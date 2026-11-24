@@ -8,22 +8,29 @@ export default function Sidebar({ currentPage, setCurrentPage }) {
   ];
 
   return (
-    <aside className="w-64 bg-[#1a1a1a] text-white min-h-screen p-6 flex flex-col">
-      <h1 className="text-2xl font-bold mb-8">SMS Guard</h1>
-      <nav className="flex flex-col gap-2">
-        {links.map((link) => (
-          <button
-            key={link.id}
-            onClick={() => setCurrentPage(link.id)}
-            className={`text-left px-4 py-2 rounded-md transition ${
-              currentPage === link.id
-                ? "bg-[#ff6b35] text-white"
-                : "hover:bg-gray-700"
-            }`}
-          >
-            {link.label}
-          </button>
-        ))}
+    <aside className="on-ink z-10 flex flex-col gap-4 bg-ink px-6 py-4 text-paper lg:sticky lg:top-0 lg:h-screen lg:w-64 lg:shrink-0 lg:gap-10 lg:px-6 lg:py-8">
+      <p className="display text-2xl text-paper">SMS Guard</p>
+      <nav
+        aria-label="Main"
+        className="-mx-2 flex gap-1 overflow-x-auto lg:mx-0 lg:flex-col lg:gap-2 lg:overflow-visible"
+      >
+        {links.map((link) => {
+          const active = currentPage === link.id;
+          return (
+            <button
+              key={link.id}
+              onClick={() => setCurrentPage(link.id)}
+              aria-current={active ? "page" : undefined}
+              className={`shrink-0 cursor-pointer whitespace-nowrap rounded-[3px] border-[1.5px] px-4 py-2 text-left font-display text-base font-bold ${
+                active
+                  ? "border-signal bg-signal text-ink"
+                  : "border-transparent text-paper hover:border-paper"
+              }`}
+            >
+              {link.label}
+            </button>
+          );
+        })}
       </nav>
     </aside>
   );

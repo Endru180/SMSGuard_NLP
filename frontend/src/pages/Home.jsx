@@ -1,197 +1,193 @@
+import SplitHeading from "../components/SplitHeading";
+import { Section, Card, Button, Tag } from "../components/ui";
+
 export default function Home({ setCurrentPage }) {
+  const stats = [
+    { value: "411,055", label: "Digital financial fraud reports" },
+    { value: "~Rp 9 Trillion", label: "Estimated financial losses" },
+    { value: "~4.5%", label: "Blocked or secured" },
+  ];
+
+  const obfuscations = [
+    { name: "Character Substitution:", from: "winner", to: "w1nn3r" },
+    { name: "Symbol Insertion:", from: "scam", to: "sc@m" },
+    { name: "Character Repetition:", from: "gratis", to: "gratiiis" },
+  ];
+
+  const steps = [
+    {
+      title: "Paste",
+      text: "Paste a suspicious Indonesian SMS into the demo.",
+    },
+    {
+      title: "Guard Unmasks",
+      text: "The normalizer undoes the scammer's disguises.",
+    },
+    {
+      title: "Classify",
+      text: "The AI model categorizes the cleaned message.",
+    },
+  ];
+
+  const classes = [
+    {
+      name: "Normal",
+      swatch: "bg-ok",
+      desc: "Standard conversational message.",
+      example: '"Aku lagi di jalan, nanti kabari ya."',
+    },
+    {
+      name: "Fraud",
+      swatch: "bg-fraud",
+      desc: "Phishing, fake prizes, illegal loans.",
+      example: '"Selamat, PIN pemenang Anda 94AD653..."',
+    },
+    {
+      name: "Promotion",
+      swatch: "bg-promo-soft",
+      desc: "Unsolicited commercial advertisement.",
+      example: '"Dapatkan kuota 5GB hanya hari ini!"',
+    },
+  ];
+
   return (
-    <div className="text-white">
-      <section className="bg-gradient-to-br from-[#1e1e1e] to-[#121212] py-20 px-8 text-center border-b border-gray-800">
-        <h1 className="text-4xl md:text-5xl font-extrabold mb-4">
+    <div className="page stack">
+      <header>
+        <SplitHeading
+          as="h1"
+          scrub={false}
+          className="display max-w-4xl text-5xl md:text-7xl"
+        >
           Development of an Obfuscation-Resilient SMS Classification System
-        </h1>
-        <p className="text-xl text-gray-300 max-w-3xl mx-auto mb-8">
+        </SplitHeading>
+        <p className="mt-8 max-w-2xl text-xl text-ink-2">
           Check whether an Indonesian SMS is normal, fraud, or a promotion, even
           when scammers disguise the words.
         </p>
-        <div className="flex gap-4 justify-center">
-          <button
-            onClick={() => setCurrentPage("demo")}
-            className="bg-[#ff6b35] hover:bg-[#e55a2b] text-white font-bold py-3 px-8 rounded-lg text-lg transition"
-          >
-            Try the Demo
-          </button>
-          <button
-            onClick={() => setCurrentPage("method")}
-            className="border border-gray-500 hover:bg-gray-800 text-white font-bold py-3 px-8 rounded-lg text-lg transition"
-          >
+        <div className="mt-10 flex flex-wrap gap-4">
+          <Button onClick={() => setCurrentPage("demo")}>Try the Demo</Button>
+          <Button variant="ghost" onClick={() => setCurrentPage("method")}>
             How it Works
-          </button>
+          </Button>
         </div>
-      </section>
+      </header>
 
-      <div className="max-w-5xl mx-auto p-8 space-y-16">
-        <section>
-          <h2 className="text-2xl font-bold mb-4 text-[#ff6b35]">
-            The Problem
-          </h2>
-          <p className="text-gray-300 mb-6">
-            Smishing (SMS phishing) is a form of fraud where scammers pretend to
-            be trusted parties like couriers, banks, or prize organizers.
-            According to the Indonesian Anti-Scam Center (IASC), from Nov 2024
-            to Dec 2025, there were:
-          </p>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="bg-[#2a2a2a] p-6 rounded-xl border border-gray-700 text-center">
-              <div className="text-3xl font-bold text-white mb-2">411,055</div>
-              <div className="text-sm text-gray-400">
-                Digital financial fraud reports
+      <Section title="The Problem">
+        <p className="mb-6 max-w-3xl text-ink-2">
+          Smishing (SMS phishing) is a form of fraud where scammers pretend to
+          be trusted parties like couriers, banks, or prize organizers.
+          According to the Indonesian Anti-Scam Center (IASC), from Nov 2024 to
+          Dec 2025, there were:
+        </p>
+        <Card lift={false} className="p-0">
+          <dl className="divide-y-[1.5px] divide-ink">
+            {stats.map((s) => (
+              <div
+                key={s.value}
+                className="grid items-baseline gap-2 px-6 py-6 xl:grid-cols-[28rem_1fr] xl:gap-6"
+              >
+                <dt className="display text-4xl md:text-5xl">{s.value}</dt>
+                <dd className="text-ink-2">{s.label}</dd>
               </div>
-            </div>
-            <div className="bg-[#2a2a2a] p-6 rounded-xl border border-gray-700 text-center">
-              <div className="text-3xl font-bold text-white mb-2">
-                ~Rp 9 Trillion
-              </div>
-              <div className="text-sm text-gray-400">
-                Estimated financial losses
-              </div>
-            </div>
-            <div className="bg-[#2a2a2a] p-6 rounded-xl border border-gray-700 text-center">
-              <div className="text-3xl font-bold text-white mb-2">~4.5%</div>
-              <div className="text-sm text-gray-400">Blocked or secured</div>
-            </div>
-          </div>
-          <p className="text-xs text-gray-500 mt-4">
-            *Note: These figures cover all digital financial fraud, not only
-            SMS.
-          </p>
-        </section>
+            ))}
+          </dl>
+        </Card>
+        <p className="mt-6 text-sm text-ink-2">
+          *Note: These figures cover all digital financial fraud, not only SMS.
+        </p>
+      </Section>
 
-        <section>
-          <h2 className="text-2xl font-bold mb-4 text-[#ff6b35]">
-            Why Keyword Filters Fail
-          </h2>
-          <p className="text-gray-300 mb-4">
-            Standard filters look for exact words. Scammers easily bypass them
-            using <strong>obfuscation</strong>:
-          </p>
-          <div className="bg-[#2a2a2a] p-6 rounded-xl border border-gray-700">
-            <ul className="space-y-4">
-              <li>
-                <span className="text-gray-400 block mb-1">
-                  Character Substitution:
+      <Section title="Why Keyword Filters Fail">
+        <p className="mb-6 max-w-3xl text-ink-2">
+          Standard filters look for exact words. Scammers easily bypass them
+          using <strong className="text-ink">obfuscation</strong>:
+        </p>
+        <Card lift={false}>
+          <ul className="divide-y-[1.5px] divide-ink">
+            {obfuscations.map((o) => (
+              <li
+                key={o.name}
+                className="grid gap-2 py-4 first:pt-0 md:grid-cols-[14rem_1fr] md:gap-6"
+              >
+                <span className="text-ink-2">{o.name}</span>
+                <span className="font-mono">
+                  {o.from} <span className="text-ink-2">→</span>{" "}
+                  <span className="bg-signal px-1.5 font-semibold text-ink">
+                    {o.to}
+                  </span>
                 </span>
-                <span className="font-mono text-white">winner</span> →{" "}
-                <span className="font-mono text-[#ff6b35]">w1nn3r</span>
               </li>
-              <li>
-                <span className="text-gray-400 block mb-1">
-                  Symbol Insertion:
-                </span>
-                <span className="font-mono text-white">scam</span> →{" "}
-                <span className="font-mono text-[#ff6b35]">sc@m</span>
+            ))}
+          </ul>
+          <p className="mt-2 border-t-[1.5px] border-ink pt-6 text-sm text-ink-2">
+            <strong className="text-ink">Analogy:</strong> It's like a security
+            guard with a list of banned names letting someone through because
+            they are wearing a fake mustache. Humans can still read the words,
+            but the machine cannot match them.
+          </p>
+        </Card>
+      </Section>
+
+      <Section title="How SMS-Guard Works">
+        <ol className="grid gap-6">
+          {steps.map((s, i) => (
+            <Card
+              key={s.title}
+              as="li"
+              index={i}
+              className="grid items-baseline gap-2 md:grid-cols-[6rem_1fr] md:gap-6"
+            >
+              <span className="display text-5xl text-signal-ink">{i + 1}</span>
+              <div>
+                <h3 className="display text-2xl">{s.title}</h3>
+                <p className="mt-1 text-ink-2">{s.text}</p>
+              </div>
+            </Card>
+          ))}
+        </ol>
+      </Section>
+
+      <Section title="The Three Classes">
+        <Card lift={false} className="p-0">
+          <ul className="divide-y-[1.5px] divide-ink">
+            {classes.map((c) => (
+              <li
+                key={c.name}
+                className="grid gap-3 px-6 py-6 xl:grid-cols-[12rem_1fr_1fr] xl:items-baseline xl:gap-6"
+              >
+                <h3 className="display flex items-center gap-3 text-2xl">
+                  <span
+                    aria-hidden="true"
+                    className={`h-4 w-4 border-[1.5px] border-ink ${c.swatch}`}
+                  />
+                  {c.name}
+                </h3>
+                <p className="text-ink-2">{c.desc}</p>
+                <p className="font-mono text-sm">{c.example}</p>
               </li>
-              <li>
-                <span className="text-gray-400 block mb-1">
-                  Character Repetition:
-                </span>
-                <span className="font-mono text-white">gratis</span> →{" "}
-                <span className="font-mono text-[#ff6b35]">gratiiis</span>
-              </li>
-            </ul>
-            <p className="text-sm text-gray-400 mt-6 italic border-t border-gray-600 pt-4">
-              Analogy: It's like a security guard with a list of banned names
-              letting someone through because they are wearing a fake mustache.
-              Humans can still read the words, but the machine cannot match
-              them.
-            </p>
-          </div>
-        </section>
+            ))}
+          </ul>
+        </Card>
+      </Section>
 
-        <section>
-          <h2 className="text-2xl font-bold mb-4 text-[#ff6b35]">
-            How SMS-Guard Works
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="bg-[#2a2a2a] p-6 rounded-xl border border-gray-700 text-center">
-              <div className="text-4xl mb-3">📋</div>
-              <h3 className="font-bold text-lg mb-2">1. Paste</h3>
-              <p className="text-gray-400 text-sm">
-                Paste a suspicious Indonesian SMS into the demo.
-              </p>
-            </div>
-            <div className="bg-[#2a2a2a] p-6 rounded-xl border border-gray-700 text-center">
-              <div className="text-4xl mb-3">🛡️</div>
-              <h3 className="font-bold text-lg mb-2">2. Guard Unmasks</h3>
-              <p className="text-gray-400 text-sm">
-                The normalizer undoes the scammer's disguises.
-              </p>
-            </div>
-            <div className="bg-[#2a2a2a] p-6 rounded-xl border border-gray-700 text-center">
-              <div className="text-4xl mb-3">⚙️</div>
-              <h3 className="font-bold text-lg mb-2">3. Classify</h3>
-              <p className="text-gray-400 text-sm">
-                The AI model categorizes the cleaned message.
-              </p>
-            </div>
+      <Card lift={false} className="card-tint">
+        <h2 className="display text-2xl">Project Status</h2>
+        <div className="mt-4 flex flex-col gap-3">
+          <div className="flex flex-wrap items-center gap-3">
+            <Tag tone="ok">COMPLETED</Tag>
+            <span className="text-sm">Exploratory Data Analysis (EDA)</span>
           </div>
-        </section>
-
-        <section>
-          <h2 className="text-2xl font-bold mb-4 text-[#ff6b35]">
-            The Three Classes
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="bg-[#2a2a2a] p-6 rounded-xl border-t-4 border-green-600">
-              <h3 className="font-bold text-xl mb-2 text-green-500">Normal</h3>
-              <p className="text-gray-400 text-sm mb-3">
-                Standard conversational message.
-              </p>
-              <div className="text-xs font-mono bg-[#1e1e1e] p-2 rounded text-gray-400">
-                "Aku lagi di jalan, nanti kabari ya."
-              </div>
-            </div>
-            <div className="bg-[#2a2a2a] p-6 rounded-xl border-t-4 border-red-600">
-              <h3 className="font-bold text-xl mb-2 text-red-500">Fraud</h3>
-              <p className="text-gray-400 text-sm mb-3">
-                Phishing, fake prizes, illegal loans.
-              </p>
-              <div className="text-xs font-mono bg-[#1e1e1e] p-2 rounded text-gray-400">
-                "Selamat, PIN pemenang Anda 94AD653..."
-              </div>
-            </div>
-            <div className="bg-[#2a2a2a] p-6 rounded-xl border-t-4 border-yellow-500">
-              <h3 className="font-bold text-xl mb-2 text-yellow-500">
-                Promotion
-              </h3>
-              <p className="text-gray-400 text-sm mb-3">
-                Unsolicited commercial advertisement.
-              </p>
-              <div className="text-xs font-mono bg-[#1e1e1e] p-2 rounded text-gray-400">
-                "Dapatkan kuota 5GB hanya hari ini!"
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="bg-[#1e1e1e] border border-gray-700 p-6 rounded-xl">
-          <h2 className="text-xl font-bold mb-2">Project Status</h2>
-          <div className="flex items-center gap-3 mb-2">
-            <span className="bg-green-900 text-green-300 px-2 py-1 rounded text-xs font-bold">
-              COMPLETED
-            </span>
-            <span className="text-sm text-gray-300">
-              Exploratory Data Analysis (EDA)
-            </span>
-          </div>
-          <div className="flex items-center gap-3">
-            <span className="bg-yellow-900 text-yellow-300 px-2 py-1 rounded text-xs font-bold">
-              IN PROGRESS
-            </span>
-            <span className="text-sm text-gray-300">
+          <div className="flex flex-wrap items-center gap-3">
+            <Tag tone="promo">IN PROGRESS</Tag>
+            <span className="text-sm">
               Normalization Module, Model Training, Evaluation
             </span>
           </div>
-          <p className="text-xs text-gray-500 mt-4">
-            This is an academic prototype, not a production-ready public tool.
-          </p>
-        </section>
-      </div>
+        </div>
+        <p className="mt-6 text-xs text-ink-2">
+          This is an academic prototype, not a production-ready public tool.
+        </p>
+      </Card>
     </div>
   );
 }

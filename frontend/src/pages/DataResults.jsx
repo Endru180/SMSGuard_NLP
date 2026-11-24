@@ -1,9 +1,56 @@
 import { useState, useEffect } from "react";
+import { motion, useReducedMotion } from "motion/react";
+import SplitHeading from "../components/SplitHeading";
+import { Section, Card, Tag } from "../components/ui";
+
+const DATASET_STATS = [
+  { value: "1,143", label: "Total Messages" },
+  { value: "1,142", label: "After Deduplication" },
+  { value: "3", label: "Classes" },
+  { value: "2.4:1", label: "Class Imbalance Ratio" },
+];
+
+const DISTRIBUTION = [
+  {
+    name: "Normal",
+    width: "49.8%",
+    text: "569 (49.8%)",
+    bar: "bg-ok text-white",
+  },
+  {
+    name: "Fraud",
+    width: "29.3%",
+    text: "335 (29.3%)",
+    bar: "bg-fraud text-white",
+  },
+  {
+    name: "Promotion",
+    width: "20.9%",
+    text: "239 (20.9%)",
+    bar: "bg-promo-soft text-ink",
+  },
+];
+
+const METRICS = [
+  {
+    term: "Fraud Recall",
+    desc: "Out of all actual fraud messages, how many did we catch? (Most expensive error is a missed fraud).",
+  },
+  {
+    term: "Macro-F1",
+    desc: "The average F1 score of all three classes, weighted equally.",
+  },
+  {
+    term: "ΔF1 & ASR",
+    desc: "ΔF1 = drop in score when disguised. ASR = % of caught frauds that now evade capture.",
+  },
+];
 
 export default function DataResults() {
   const [results, setResults] = useState([]);
   const [errors, setErrors] = useState([]);
   const [loading, setLoading] = useState(true);
+  const reduce = useReducedMotion();
 
   useEffect(() => {
     Promise.all([
@@ -22,224 +69,199 @@ export default function DataResults() {
   }, []);
 
   return (
-    <div className="p-8 text-white max-w-6xl mx-auto space-y-16 pb-20">
-      <section>
-        <h1 className="text-4xl font-bold mb-4">Data & Results</h1>
-        <p className="text-gray-300 text-lg">
+    <div className="page stack">
+      <header>
+        <SplitHeading
+          as="h1"
+          scrub={false}
+          className="display text-5xl md:text-6xl"
+        >
+          Data & Results
+        </SplitHeading>
+        <p className="mt-6 max-w-3xl text-xl text-ink-2">
           Explore the dataset used, the experimental design, and the evaluation
           metrics. All results are loaded dynamically from our backend.
         </p>
-      </section>
+      </header>
 
-      <section>
-        <h2 className="text-2xl font-bold mb-6 text-[#ff6b35]">The Dataset</h2>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-          <div className="bg-[#2a2a2a] p-4 rounded-xl border border-gray-700 text-center">
-            <div className="text-2xl font-bold text-white">1,143</div>
-            <div className="text-xs text-gray-400">Total Messages</div>
-          </div>
-          <div className="bg-[#2a2a2a] p-4 rounded-xl border border-gray-700 text-center">
-            <div className="text-2xl font-bold text-white">1,142</div>
-            <div className="text-xs text-gray-400">After Deduplication</div>
-          </div>
-          <div className="bg-[#2a2a2a] p-4 rounded-xl border border-gray-700 text-center">
-            <div className="text-2xl font-bold text-white">3</div>
-            <div className="text-xs text-gray-400">Classes</div>
-          </div>
-          <div className="bg-[#2a2a2a] p-4 rounded-xl border border-gray-700 text-center">
-            <div className="text-2xl font-bold text-white">2.4:1</div>
-            <div className="text-xs text-gray-400">Class Imbalance Ratio</div>
-          </div>
-        </div>
+      <Section title="The Dataset">
+        <Card lift={false} className="p-0">
+          <dl className="grid grid-cols-2 gap-px bg-ink md:grid-cols-4">
+            {DATASET_STATS.map((s) => (
+              <div key={s.label} className="flex flex-col bg-paper p-6">
+                <dt className="order-2 mt-1 text-xs text-ink-2">{s.label}</dt>
+                <dd className="display text-3xl">{s.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </Card>
 
-        <div className="bg-[#1e1e1e] p-6 rounded-xl border border-gray-700">
-          <h3 className="font-bold mb-2">Source</h3>
-          <p className="text-sm text-gray-300 mb-4">
+        <Card lift={false} className="card-tint mt-6">
+          <h3 className="display text-xl">Source</h3>
+          <p className="mt-2 text-sm text-ink-2">
             Indonesian SMS Spam Classification dataset by Yudi Wibisono
             (Creative Commons), August 5, 2018.
           </p>
 
-          <h3 className="font-bold mb-2 mt-6">Class Distribution</h3>
-          <div className="space-y-2">
-            <div className="flex items-center gap-3">
-              <span className="w-20 text-sm text-green-500">Normal</span>
-              <div className="flex-1 bg-gray-800 h-6 rounded overflow-hidden">
-                <div
-                  className="bg-green-600 h-full text-xs flex items-center px-2 text-white font-bold"
-                  style={{ width: "49.8%" }}
-                >
-                  569 (49.8%)
+          <h3 className="display mt-6 text-xl">Class Distribution</h3>
+          <div className="mt-4 flex flex-col gap-3">
+            {DISTRIBUTION.map((d) => (
+              <div key={d.name} className="flex items-center gap-4">
+                <span className="w-24 shrink-0 text-sm font-semibold">
+                  {d.name}
+                </span>
+                <div className="h-8 flex-1 overflow-hidden border-[1.5px] border-ink bg-paper">
+                  <motion.div
+                    className={`flex h-full items-center whitespace-nowrap px-2 text-xs font-bold ${d.bar}`}
+                    initial={reduce ? false : { width: "0%" }}
+                    whileInView={{ width: d.width }}
+                    viewport={{ once: true, margin: "0px 0px -8% 0px" }}
+                    transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+                  >
+                    {d.text}
+                  </motion.div>
                 </div>
               </div>
-            </div>
-            <div className="flex items-center gap-3">
-              <span className="w-20 text-sm text-red-500">Fraud</span>
-              <div className="flex-1 bg-gray-800 h-6 rounded overflow-hidden">
-                <div
-                  className="bg-red-600 h-full text-xs flex items-center px-2 text-white font-bold"
-                  style={{ width: "29.3%" }}
-                >
-                  335 (29.3%)
-                </div>
-              </div>
-            </div>
-            <div className="flex items-center gap-3">
-              <span className="w-20 text-sm text-yellow-500">Promotion</span>
-              <div className="flex-1 bg-gray-800 h-6 rounded overflow-hidden">
-                <div
-                  className="bg-yellow-500 h-full text-xs flex items-center px-2 text-black font-bold"
-                  style={{ width: "20.9%" }}
-                >
-                  239 (20.9%)
-                </div>
-              </div>
-            </div>
+            ))}
           </div>
-        </div>
-      </section>
+        </Card>
+      </Section>
 
-      <section>
-        <h2 className="text-2xl font-bold mb-4 text-[#ff6b35]">
-          Experimental Design
-        </h2>
-        <p className="text-gray-300 mb-4">
+      <Section title="Experimental Design">
+        <p className="mb-6 max-w-3xl text-ink-2">
           We evaluate 2 models × 2 conditions (without and with normalization) ×
           4 test sets (Clean, Obfuscated L1, L2, L3).
         </p>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="bg-[#2a2a2a] p-4 rounded border border-gray-700">
-            <h4 className="font-bold text-white mb-1">Fraud Recall</h4>
-            <p className="text-xs text-gray-400">
-              Out of all actual fraud messages, how many did we catch? (Most
-              expensive error is a missed fraud).
-            </p>
-          </div>
-          <div className="bg-[#2a2a2a] p-4 rounded border border-gray-700">
-            <h4 className="font-bold text-white mb-1">Macro-F1</h4>
-            <p className="text-xs text-gray-400">
-              The average F1 score of all three classes, weighted equally.
-            </p>
-          </div>
-          <div className="bg-[#2a2a2a] p-4 rounded border border-gray-700">
-            <h4 className="font-bold text-white mb-1">ΔF1 & ASR</h4>
-            <p className="text-xs text-gray-400">
-              ΔF1 = drop in score when disguised. ASR = % of caught frauds that
-              now evade capture.
-            </p>
-          </div>
-        </div>
-      </section>
+        <Card lift={false} className="p-0">
+          <dl className="divide-y-[1.5px] divide-ink">
+            {METRICS.map((m) => (
+              <div
+                key={m.term}
+                className="grid gap-2 px-6 py-6 xl:grid-cols-[14rem_1fr] xl:gap-6"
+              >
+                <dt className="display text-xl">{m.term}</dt>
+                <dd className="text-sm text-ink-2">{m.desc}</dd>
+              </div>
+            ))}
+          </dl>
+        </Card>
+      </Section>
 
       <section>
-        <div className="flex items-center justify-between mb-6">
-          <h2 className="text-2xl font-bold text-[#ff6b35]">Results</h2>
-          <span className="bg-yellow-900 text-yellow-300 text-xs px-3 py-1 rounded-full font-bold">
-            PENDING MODEL TRAINING
-          </span>
+        <div className="section-rule">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <SplitHeading as="h2" className="display text-3xl md:text-4xl">
+              Results
+            </SplitHeading>
+            <Tag tone="promo">PENDING MODEL TRAINING</Tag>
+          </div>
         </div>
 
-        <p className="text-sm text-gray-400 mb-4">
-          The table below loads directly from <code>results.json</code>. Cells
-          with missing final data are marked as pending.
+        <p className="mt-6 mb-6 text-sm text-ink-2">
+          The table below loads directly from{" "}
+          <span className="code">results.json</span>. Cells with missing final
+          data are marked as pending.
         </p>
 
-        <div className="overflow-x-auto bg-[#1e1e1e] rounded-xl border border-gray-700">
-          {loading ? (
-            <div className="p-8 text-center text-gray-400">
-              Loading results...
-            </div>
-          ) : results.length === 0 ? (
-            <div className="p-8 text-center text-gray-400">
-              No results data yet. (results.json is currently empty).
-            </div>
-          ) : (
-            <table className="w-full text-left text-sm">
-              <thead className="bg-[#2a2a2a] text-gray-300 border-b border-gray-700">
-                <tr>
-                  <th className="p-4 font-bold">Model</th>
-                  <th className="p-4 font-bold">Normalization</th>
-                  <th className="p-4 font-bold">Test Set</th>
-                  <th className="p-4 font-bold text-center">Macro-F1</th>
-                  <th className="p-4 font-bold text-center">Fraud Recall</th>
-                  <th className="p-4 font-bold text-center">ΔF1</th>
-                  <th className="p-4 font-bold text-center">ASR</th>
-                  <th className="p-4 font-bold text-center">Status</th>
-                </tr>
-              </thead>
-              <tbody>
-                {results.map((row, i) => (
-                  <tr
-                    key={i}
-                    className="border-b border-gray-800 hover:bg-[#2a2a2a]"
-                  >
-                    <td className="p-4 uppercase font-bold">{row.model}</td>
-                    <td className="p-4">
-                      {row.normalization === "on" ? "With" : "Without"}
-                    </td>
-                    <td className="p-4 uppercase">{row.test_set}</td>
-                    <td className="p-4 text-center">{row.macro_f1 ?? "—"}</td>
-                    <td className="p-4 text-center">
-                      {row.fraud_recall ?? "—"}
-                    </td>
-                    <td className="p-4 text-center">{row.delta_f1 ?? "—"}</td>
-                    <td className="p-4 text-center">{row.asr ?? "—"}</td>
-                    <td className="p-4 text-center">
-                      <span
-                        className={`px-2 py-1 rounded text-xs font-bold ${row.status === "final" ? "bg-green-900 text-green-300" : "bg-yellow-900 text-yellow-300"}`}
-                      >
-                        {row.status}
-                      </span>
-                    </td>
+        <Card lift={false} className="overflow-hidden p-0">
+          <div className="overflow-x-auto">
+            {loading ? (
+              <div className="p-8 text-center text-ink-2">
+                Loading results...
+              </div>
+            ) : results.length === 0 ? (
+              <div className="p-8 text-center text-ink-2">
+                No results data yet. (results.json is currently empty).
+              </div>
+            ) : (
+              <table className="w-full text-left text-sm">
+                <thead className="bg-ink text-paper">
+                  <tr>
+                    <th className="p-4 font-display">Model</th>
+                    <th className="p-4 font-display">Normalization</th>
+                    <th className="p-4 font-display">Test Set</th>
+                    <th className="p-4 text-center font-display">Macro-F1</th>
+                    <th className="p-4 text-center font-display">
+                      Fraud Recall
+                    </th>
+                    <th className="p-4 text-center font-display">ΔF1</th>
+                    <th className="p-4 text-center font-display">ASR</th>
+                    <th className="p-4 text-center font-display">Status</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          )}
-        </div>
+                </thead>
+                <tbody>
+                  {results.map((row, i) => (
+                    <tr
+                      key={i}
+                      className="border-t-[1.5px] border-ink odd:bg-paper even:bg-paper-2 hover:bg-signal-soft"
+                    >
+                      <td className="p-4 font-bold uppercase">{row.model}</td>
+                      <td className="p-4">
+                        {row.normalization === "on" ? "With" : "Without"}
+                      </td>
+                      <td className="p-4 uppercase">{row.test_set}</td>
+                      <td className="p-4 text-center font-mono">
+                        {row.macro_f1 ?? "n/a"}
+                      </td>
+                      <td className="p-4 text-center font-mono">
+                        {row.fraud_recall ?? "n/a"}
+                      </td>
+                      <td className="p-4 text-center font-mono">
+                        {row.delta_f1 ?? "n/a"}
+                      </td>
+                      <td className="p-4 text-center font-mono">
+                        {row.asr ?? "n/a"}
+                      </td>
+                      <td className="p-4 text-center">
+                        <Tag tone={row.status === "final" ? "ok" : "promo"}>
+                          {row.status}
+                        </Tag>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+          </div>
+        </Card>
       </section>
 
-      <section>
-        <h2 className="text-2xl font-bold mb-4 text-[#ff6b35]">
-          Error Analysis
-        </h2>
-        <p className="text-sm text-gray-400 mb-4">
+      <Section title="Error Analysis">
+        <p className="mb-6 text-sm text-ink-2">
           The most expensive mistakes are Fraud messages classified as
-          Non-Fraud. Below are examples loaded from <code>errors.json</code>.
+          Non-Fraud. Below are examples loaded from{" "}
+          <span className="code">errors.json</span>.
         </p>
 
-        <div className="bg-[#1e1e1e] rounded-xl border border-gray-700 p-6">
+        <Card lift={false} className="card-tint">
           {loading ? (
-            <div className="text-center text-gray-400">Loading errors...</div>
+            <div className="text-center text-ink-2">Loading errors...</div>
           ) : errors.length === 0 ? (
-            <div className="text-center text-gray-400 italic">
+            <div className="text-center text-ink-2">
               No error data available yet. This section will populate once the
               team finalizes model evaluation.
             </div>
           ) : (
-            <div className="space-y-3">
+            <div className="flex flex-col gap-4">
               {errors.map((err, i) => (
                 <div
                   key={i}
-                  className="bg-[#2a2a2a] p-4 rounded border border-gray-600"
+                  className="rounded-[3px] border-[1.5px] border-ink bg-paper p-4"
                 >
-                  <div className="flex justify-between text-xs mb-2">
-                    <span className="text-red-400 font-bold">
-                      True: {err.true_label}
-                    </span>
-                    <span className="text-yellow-400 font-bold">
-                      Predicted: {err.predicted_label}
-                    </span>
+                  <div className="flex flex-wrap justify-between gap-2 text-xs">
+                    <Tag tone="fraud">True: {err.true_label}</Tag>
+                    <Tag tone="promo">Predicted: {err.predicted_label}</Tag>
                   </div>
-                  <p className="text-sm text-gray-300">"{err.text}"</p>
-                  <p className="text-xs text-gray-500 mt-2">
+                  <p className="mt-3 text-sm">"{err.text}"</p>
+                  <p className="mt-2 text-xs text-ink-2">
                     Category: {err.pattern_category}
                   </p>
                 </div>
               ))}
             </div>
           )}
-        </div>
-      </section>
+        </Card>
+      </Section>
     </div>
   );
 }
