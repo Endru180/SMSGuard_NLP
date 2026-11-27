@@ -26,7 +26,7 @@ export default function Research() {
           <div className="bg-[#2a2a2a] p-5 rounded-xl border border-gray-700">
             <h3 className="font-bold text-white mb-2">RQ2: Degradation</h3>
             <p className="text-sm text-gray-300">
-              How much does synthetic obfuscation (levels 1–4) degrade
+              How much does synthetic obfuscation (levels 1–3) degrade
               performance in terms of ΔF1 and Attack Success Rate (ASR)?
             </p>
           </div>

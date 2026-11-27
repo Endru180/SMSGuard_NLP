@@ -294,8 +294,7 @@ export default function Demo() {
 
             <p className="text-xs text-gray-500 text-center mt-auto">
               This result is an automated prediction, not legal proof or a
-              definitive accusation against the sender. The demo runs the
-              TF-IDF + Logistic Regression model (IndoBERT needs a GPU).
+              definitive accusation against the sender.
             </p>
           </div>
         </div>

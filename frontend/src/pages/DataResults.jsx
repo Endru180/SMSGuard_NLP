@@ -66,9 +66,9 @@ export default function DataResults() {
               <div className="flex-1 bg-gray-800 h-6 rounded overflow-hidden">
                 <div
                   className="bg-green-600 h-full text-xs flex items-center px-2 text-white font-bold"
-                  style={{ width: "49.7%" }}
+                  style={{ width: "49.8%" }}
                 >
-                  568 (49.7%)
+                  569 (49.8%)
                 </div>
               </div>
             </div>
@@ -104,7 +104,7 @@ export default function DataResults() {
         </h2>
         <p className="text-gray-300 mb-4">
           We evaluate 2 models × 2 conditions (without and with normalization) ×
-          5 test sets (Clean, Obfuscated L1, L2, L3, L4).
+          4 test sets (Clean, Obfuscated L1, L2, L3).
         </p>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div className="bg-[#2a2a2a] p-4 rounded border border-gray-700">
@@ -133,15 +133,14 @@ export default function DataResults() {
       <section>
         <div className="flex items-center justify-between mb-6">
           <h2 className="text-2xl font-bold text-[#ff6b35]">Results</h2>
-          <span className="bg-green-900 text-green-300 text-xs px-3 py-1 rounded-full font-bold">
-            FINAL (5-FOLD MEAN)
+          <span className="bg-yellow-900 text-yellow-300 text-xs px-3 py-1 rounded-full font-bold">
+            PENDING MODEL TRAINING
           </span>
         </div>
 
         <p className="text-sm text-gray-400 mb-4">
-          The table below is read from the experiment output in{" "}
-          <code>results/</code> (mean over 5 folds). ΔF1 and ASR are measured
-          against the clean test set, so they are not defined for it.
+          The table below loads directly from <code>results.json</code>. Cells
+          with missing final data are marked as pending.
         </p>
 
         <div className="overflow-x-auto bg-[#1e1e1e] rounded-xl border border-gray-700">
@@ -151,7 +150,7 @@ export default function DataResults() {
             </div>
           ) : results.length === 0 ? (
             <div className="p-8 text-center text-gray-400">
-              No results found. Check that the results/ folder exists.
+              No results data yet. (results.json is currently empty).
             </div>
           ) : (
             <table className="w-full text-left text-sm">
@@ -205,7 +204,7 @@ export default function DataResults() {
         </h2>
         <p className="text-sm text-gray-400 mb-4">
           The most expensive mistakes are Fraud messages classified as
-          Non-Fraud. Below are fraud messages that were not detected on clean text.
+          Non-Fraud. Below are examples loaded from <code>errors.json</code>.
         </p>
 
         <div className="bg-[#1e1e1e] rounded-xl border border-gray-700 p-6">
@@ -213,7 +212,8 @@ export default function DataResults() {
             <div className="text-center text-gray-400">Loading errors...</div>
           ) : errors.length === 0 ? (
             <div className="text-center text-gray-400 italic">
-              No error data available.
+              No error data available yet. This section will populate once the
+              team finalizes model evaluation.
             </div>
           ) : (
             <div className="space-y-3">
