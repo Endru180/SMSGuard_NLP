@@ -1,0 +1,11 @@
+{
+  "model": "tfidf_lr_raw",
+  "trained_on": "text_clean (clean_text only)",
+  "n_train": 1142,
+  "classes": [
+    "normal",
+    "penipuan",
+    "promo"
+  ],
+  "scikit_learn_version": "1.9.1"
+}
