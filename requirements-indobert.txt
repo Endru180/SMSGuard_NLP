@@ -1,0 +1,5 @@
+# Only needed to re-run the IndoBERT experiment (notebooks/04, on a Colab GPU).
+# Not pinned: the saved results were produced on Colab with the versions
+# available at that time, so exact numbers may shift slightly when re-run.
+torch
+transformers

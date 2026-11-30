@@ -14,8 +14,8 @@ dist/
 downloads/
 eggs/
 .eggs/
-lib/
-lib64/
+/lib/
+/lib64/
 parts/
 sdist/
 var/
@@ -220,3 +220,11 @@ __marimo__/
 results/*_fold[0-9].csv
 results/*_preds_fold[0-9].csv
 *.zip
+
+# OS files
+.DS_Store
+desktop.ini
+Thumbs.db
+
+# Frontend
+node_modules/
