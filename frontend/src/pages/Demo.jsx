@@ -1,5 +1,85 @@
 import { useState } from "react";
 import ObfuscationLab from "./ObfuscationLab";
+import SplitHeading from "../components/SplitHeading";
+import { Card, Button, Tag, labelClass } from "../components/ui";
+
+const EXAMPLES = [
+  {
+    text: "PESAN RESMI dri TRI CARE. Selamat anda m-dptkan hadiah CEK TUNAI Sebesar Rp.45jt. Pin undian 94AD653. U/Info kunjungi: [tautan disamarkan]",
+    label: "fraud",
+  },
+  {
+    text: "KHUSUS buat kamu. PAKET internet hanya 10ribu dgn kuota 1.5GB selama 30hr, berlaku 24Jam. Balas SMS ini ketik YA ke 919.",
+    label: "promo",
+  },
+  {
+    text: "Aku lagi di jalan, nanti kabari ya kalau udah sampai.",
+    label: "normal",
+  },
+  {
+    text: "S3l4m4t! N0m0r 4nd4 m3nd4p4tk4n H4d1ah 1 Un1t M0b1l. P1N Pem3n4ng 25ZT67KM. K1lk: [tautan disamarkan]",
+    label: "fraud",
+  },
+  {
+    text: "Gr4t1sss kuota 5GB! Bur.u.a.n isi pulsa sekarang, hanya hari ini!",
+    label: "promo",
+  },
+];
+
+function ResultCard({ data, title }) {
+  if (!data) return null;
+  return (
+    <Card lift={false} className="flex h-full flex-col">
+      <h3 className="display text-xl">{title || "Result"}</h3>
+
+      <div
+        className={`mt-4 inline-block self-start rounded-[3px] border-[1.5px] border-ink px-4 py-2 font-display text-xl font-extrabold ${labelClass(data.label)}`}
+      >
+        Predicted: {data.label_display}
+      </div>
+
+      <p className="mt-4 text-ink-2">
+        Confidence:{" "}
+        <span className="font-bold text-ink">{data.confidence_bin}</span>
+      </p>
+      {data.low_confidence && (
+        <div className="mt-4 rounded-[3px] border-[1.5px] border-ink bg-promo-soft p-3 text-sm font-semibold">
+          Low confidence: please verify manually.
+        </div>
+      )}
+
+      {data.normalization?.applied && (
+        <div className="mt-6 flex-1 border-t-[1.5px] border-ink pt-6">
+          <h4 className="font-display text-sm font-bold uppercase tracking-wide">
+            What the guard did:
+          </h4>
+          <p className="mt-3 rounded-[3px] border-[1.5px] border-ink bg-paper-2 p-3 text-sm">
+            <span className="block text-xs font-semibold text-ink-2">
+              Normalized Text:
+            </span>
+            {data.normalization.normalized}
+          </p>
+          {data.normalization.changes.length === 0 ? (
+            <p className="mt-3 text-sm text-ink-2">No obfuscation detected.</p>
+          ) : (
+            <ul className="mt-3 flex flex-col gap-2 font-mono text-sm">
+              {data.normalization.changes.map((c, i) => (
+                <li
+                  key={i}
+                  className="rounded-[3px] border border-ink bg-paper-2 px-2 py-1"
+                >
+                  <span className="text-fraud line-through">{c.from}</span>{" "}
+                  <span className="text-ink-2">→</span>{" "}
+                  <span className="font-semibold text-ok">{c.to}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
+    </Card>
+  );
+}
 
 export default function Demo() {
   const [activeTab, setActiveTab] = useState("check");
@@ -12,29 +92,6 @@ export default function Demo() {
   const [error, setError] = useState(null);
 
   const [compareResult, setCompareResult] = useState(null);
-
-  const examples = [
-    {
-      text: "PESAN RESMI dri TRI CARE. Selamat anda m-dptkan hadiah CEK TUNAI Sebesar Rp.45jt. Pin undian 94AD653. U/Info kunjungi: [tautan disamarkan]",
-      label: "fraud",
-    },
-    {
-      text: "KHUSUS buat kamu. PAKET internet hanya 10ribu dgn kuota 1.5GB selama 30hr, berlaku 24Jam. Balas SMS ini ketik YA ke 919.",
-      label: "promo",
-    },
-    {
-      text: "Aku lagi di jalan, nanti kabari ya kalau udah sampai.",
-      label: "normal",
-    },
-    {
-      text: "S3l4m4t! N0m0r 4nd4 m3nd4p4tk4n H4d1ah 1 Un1t M0b1l. P1N Pem3n4ng 25ZT67KM. K1lk: [tautan disamarkan]",
-      label: "fraud",
-    },
-    {
-      text: "Gr4t1sss kuota 5GB! Bur.u.a.n isi pulsa sekarang, hanya hari ini!",
-      label: "promo",
-    },
-  ];
 
   const handleClassify = async () => {
     if (!text.trim()) {
@@ -87,87 +144,38 @@ export default function Demo() {
     setError(null);
   };
 
-  const getLabelColor = (label) => {
-    if (label === "fraud") return "bg-red-600";
-    if (label === "promotion") return "bg-yellow-500";
-    return "bg-green-600";
-  };
-
-  const ResultCard = ({ data, title }) => {
-    if (!data) return null;
-    const label = data.label;
-    return (
-      <div className="bg-[#2a2a2a] p-6 rounded-xl border border-gray-700 h-full flex flex-col">
-        <h3 className="text-lg font-bold text-white mb-4">
-          {title || "Result"}
-        </h3>
-
-        <div
-          className={`inline-block self-start px-4 py-2 rounded-lg text-white font-bold text-xl mb-4 ${getLabelColor(label)}`}
-        >
-          Predicted: {data.label_display}
-        </div>
-
-        <p className="text-gray-300 mb-2">
-          Confidence:{" "}
-          <span className="font-semibold text-white">
-            {data.confidence_bin}
-          </span>
-        </p>
-        {data.low_confidence && (
-          <div className="bg-yellow-900 text-yellow-200 p-2 rounded text-sm mb-4">
-            Low confidence: please verify manually.
-          </div>
-        )}
-
-        {data.normalization?.applied && (
-          <div className="mt-4 border-t border-gray-600 pt-4 flex-1">
-            <h4 className="text-sm font-bold text-gray-400 mb-2">
-              What the guard did:
-            </h4>
-            <p className="text-sm text-gray-300 bg-[#1e1e1e] p-2 rounded mb-2">
-              <span className="text-gray-500 block text-xs">
-                Normalized Text:
-              </span>
-              {data.normalization.normalized}
-            </p>
-            {data.normalization.changes.length === 0 ? (
-              <p className="text-xs text-gray-500 italic">
-                No obfuscation detected.
-              </p>
-            ) : (
-              <ul className="text-xs text-gray-300 space-y-1">
-                {data.normalization.changes.map((c, i) => (
-                  <li key={i} className="bg-[#1e1e1e] p-1 rounded">
-                    <span className="text-red-400 line-through mr-2">
-                      {c.from}
-                    </span>
-                    → <span className="text-green-400 ml-2">{c.to}</span>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-        )}
-      </div>
-    );
-  };
+  const tabClass = (id) =>
+    `cursor-pointer border-[1.5px] border-ink px-6 py-3 font-display text-sm font-bold ${
+      activeTab === id
+        ? "bg-ink text-paper"
+        : "bg-paper text-ink hover:bg-paper-2"
+    }`;
 
   return (
-    <div className="p-8">
-      <h1 className="text-3xl font-bold text-white mb-6">SMS Classification</h1>
+    <div className="page page-wide">
+      <SplitHeading
+        as="h1"
+        scrub={false}
+        className="display text-4xl md:text-6xl"
+      >
+        SMS Classification
+      </SplitHeading>
 
       {/* TABS NAVIGATION */}
-      <div className="flex border-b border-gray-700 mb-6">
+      <div role="tablist" className="mt-10 mb-10 flex">
         <button
+          role="tab"
+          aria-selected={activeTab === "check"}
           onClick={() => setActiveTab("check")}
-          className={`px-6 py-3 font-bold text-sm transition ${activeTab === "check" ? "text-[#ff6b35] border-b-2 border-[#ff6b35]" : "text-gray-400 hover:text-white"}`}
+          className={`${tabClass("check")} rounded-l-[3px]`}
         >
           Check Message
         </button>
         <button
+          role="tab"
+          aria-selected={activeTab === "lab"}
           onClick={() => setActiveTab("lab")}
-          className={`px-6 py-3 font-bold text-sm transition ${activeTab === "lab" ? "text-[#ff6b35] border-b-2 border-[#ff6b35]" : "text-gray-400 hover:text-white"}`}
+          className={`${tabClass("lab")} -ml-[1.5px] rounded-r-[3px]`}
         >
           Obfuscation Lab
         </button>
@@ -177,103 +185,96 @@ export default function Demo() {
       {activeTab === "lab" ? (
         <ObfuscationLab />
       ) : (
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
           {/* LEFT: INPUT AREA */}
-          <div className="flex flex-col gap-4">
-            <div className="bg-[#2a2a2a] p-6 rounded-xl border border-gray-700">
-              <h2 className="text-lg font-bold text-white mb-3">
-                Input Message
-              </h2>
+          <div className="flex flex-col gap-6">
+            <Card lift={false}>
+              <h2 className="display text-2xl">Input Message</h2>
 
               <textarea
                 value={text}
                 onChange={(e) => setText(e.target.value)}
                 placeholder="Paste an Indonesian SMS or WhatsApp message here"
                 maxLength={500}
-                className="w-full h-40 bg-[#a0a0a0] text-black p-4 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff6b35]"
+                className="field mt-4 h-40 resize-y"
               />
 
-              <div className="flex justify-between text-xs text-gray-400 mt-1 mb-4">
+              <div className="mt-2 text-xs text-ink-2">
                 <span>{text.length} / 500 chars</span>
               </div>
 
-              {error && <p className="text-red-500 text-sm mb-3">{error}</p>}
+              {error && (
+                <p className="mt-4 text-sm font-bold text-fraud">{error}</p>
+              )}
 
-              <div className="flex flex-col gap-2 mb-4">
-                <label className="flex items-center gap-2 text-white text-sm cursor-pointer">
+              <div className="mt-6 flex flex-col gap-3">
+                <label className="flex cursor-pointer items-center gap-3 text-sm">
                   <input
                     type="checkbox"
                     checked={normalize}
                     onChange={(e) => setNormalize(e.target.checked)}
                     disabled={compareMode}
-                    className="accent-[#ff6b35]"
+                    className="h-4 w-4 accent-ink"
                   />
                   Obfuscation normalization
                 </label>
-                <label className="flex items-center gap-2 text-white text-sm cursor-pointer">
+                <label className="flex cursor-pointer items-center gap-3 text-sm">
                   <input
                     type="checkbox"
                     checked={compareMode}
                     onChange={(e) => setCompareMode(e.target.checked)}
-                    className="accent-[#ff6b35]"
+                    className="h-4 w-4 accent-ink"
                   />
                   Compare with and without normalization
                 </label>
               </div>
 
-              <div className="flex gap-3">
-                <button
+              <div className="mt-6 flex gap-4">
+                <Button
                   onClick={handleClassify}
                   disabled={loading}
-                  className="flex-1 bg-[#ff6b35] hover:bg-[#e55a2b] text-white font-bold py-3 rounded-lg transition disabled:opacity-50"
+                  className="flex-1"
                 >
                   {loading ? "Processing..." : "Check Message"}
-                </button>
-                <button
-                  onClick={clearAll}
-                  className="px-6 bg-gray-600 hover:bg-gray-500 text-white font-bold py-3 rounded-lg transition"
-                >
+                </Button>
+                <Button variant="ghost" onClick={clearAll}>
                   Clear
-                </button>
+                </Button>
               </div>
 
-              <p className="text-xs text-gray-500 mt-4">
+              <p className="mt-6 text-xs text-ink-2">
                 Your message is processed to produce a result and is not stored.
                 Avoid pasting OTPs, PINs, or personal data.
               </p>
-            </div>
+            </Card>
 
-            <div className="bg-[#2a2a2a] p-6 rounded-xl border border-gray-700">
-              <h2 className="text-lg font-bold text-white mb-3">
-                Example Messages
-              </h2>
-              <div className="flex flex-col gap-2">
-                {examples.map((ex, i) => (
+            <Card lift={false}>
+              <h2 className="display text-2xl">Example Messages</h2>
+              <div className="mt-4 flex flex-col gap-3">
+                {EXAMPLES.map((ex, i) => (
                   <button
                     key={i}
                     onClick={() => loadExample(ex.text)}
-                    className="text-left text-sm bg-[#1e1e1e] p-3 rounded text-gray-300 hover:bg-gray-700 transition"
+                    className="cursor-pointer rounded-[3px] border-[1.5px] border-ink bg-paper p-3 text-left text-sm hover:bg-signal-soft"
                   >
                     {ex.text}
                   </button>
                 ))}
               </div>
-            </div>
+            </Card>
           </div>
 
           {/* RIGHT: RESULT AREA */}
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-6">
             {compareMode && compareResult ? (
               <>
-                <div className="flex items-center gap-2 mb-2">
-                  <h2 className="text-xl font-bold text-white">Result</h2>
+                <div className="flex flex-wrap items-center gap-3">
+                  <h2 className="display text-2xl">Result</h2>
                   {compareResult.label_changed && (
-                    <span className="text-xs bg-yellow-600 text-white px-2 py-1 rounded">
-                      Normalization changed the outcome
-                    </span>
+                    <Tag tone="promo">Normalization changed the outcome</Tag>
                   )}
                 </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 flex-1">
+                <div className="grid flex-1 grid-cols-1 gap-6 md:grid-cols-2">
                   <ResultCard
                     data={compareResult.normalize_off}
                     title="Without Normalization"
@@ -287,12 +288,12 @@ export default function Demo() {
             ) : result ? (
               <ResultCard data={result} />
             ) : (
-              <div className="bg-[#2a2a2a] p-6 rounded-xl border border-gray-700 h-full flex items-center justify-center text-gray-500">
+              <div className="flex h-full min-h-64 items-center justify-center rounded-[3px] border-[1.5px] border-dashed border-ink p-6 text-ink-2">
                 Result will appear here.
               </div>
             )}
 
-            <p className="text-xs text-gray-500 text-center mt-auto">
+            <p className="mt-auto text-center text-xs text-ink-2">
               This result is an automated prediction, not legal proof or a
               definitive accusation against the sender.
             </p>

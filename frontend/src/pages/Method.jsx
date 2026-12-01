@@ -1,4 +1,59 @@
 import { useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import SplitHeading from "../components/SplitHeading";
+import { Section, Card } from "../components/ui";
+
+const FAQS = [
+  {
+    q: "Is my message stored?",
+    a: "No. Your message is processed in memory to produce a result and is immediately discarded. We only log aggregate data (like total requests and latency), never the message text.",
+  },
+  {
+    q: "Is this result legal proof?",
+    a: "No. This is an automated prediction, not legal proof or a definitive accusation against the sender. Always verify through official channels if you are in doubt.",
+  },
+  {
+    q: "Does it support other languages?",
+    a: "Currently, the system is trained exclusively on Indonesian SMS messages (Bahasa Indonesia). It may not perform well on English or regional languages.",
+  },
+  {
+    q: "Why is the model sometimes unsure?",
+    a: "Messages that are very short, use heavy slang, or fall outside the training data distribution can result in low confidence. When confidence is Low, the system will prompt you to verify manually.",
+  },
+  {
+    q: "Can I use this for WhatsApp?",
+    a: "Yes. The text classification model only looks at the text. You can paste a WhatsApp message into the demo, as long as it is written in Indonesian.",
+  },
+];
+
+const PIPELINE = [
+  "Input",
+  "Validation",
+  "Cleaning",
+  "Normalization",
+  "Classification",
+];
+
+const RULES = [
+  {
+    step: 1,
+    rule: "Numeric Guard",
+    example: "PIN 94AD653",
+    note: "(unchanged)",
+  },
+  {
+    step: 2,
+    rule: "Protected Tokens & URLs",
+    example: "4G, 5GB",
+    note: "(unchanged)",
+  },
+  { step: 3, rule: "Symbols to Letters", example: "sc@m → scam" },
+  { step: 4, rule: "Separator Removal", example: "s.c.a.m → scam" },
+  { step: 5, rule: "Elongation Reduction", example: "buruaaan → buruan" },
+  { step: 6, rule: "Leetspeak Translation", example: "gr4tis → gratis" },
+  { step: 7, rule: "Slang Expansion", example: "yg → yang, dri → dari" },
+  { step: 8, rule: "Symbol Cleanup", example: "gratis! → gratis" },
+];
 
 export default function Method() {
   const [openFaq, setOpenFaq] = useState(null);
@@ -7,202 +62,98 @@ export default function Method() {
     setOpenFaq(openFaq === index ? null : index);
   };
 
-  const faqs = [
-    {
-      q: "Is my message stored?",
-      a: "No. Your message is processed in memory to produce a result and is immediately discarded. We only log aggregate data (like total requests and latency), never the message text.",
-    },
-    {
-      q: "Is this result legal proof?",
-      a: "No. This is an automated prediction, not legal proof or a definitive accusation against the sender. Always verify through official channels if you are in doubt.",
-    },
-    {
-      q: "Does it support other languages?",
-      a: "Currently, the system is trained exclusively on Indonesian SMS messages (Bahasa Indonesia). It may not perform well on English or regional languages.",
-    },
-    {
-      q: "Why is the model sometimes unsure?",
-      a: "Messages that are very short, use heavy slang, or fall outside the training data distribution can result in low confidence. When confidence is Low, the system will prompt you to verify manually.",
-    },
-    {
-      q: "Can I use this for WhatsApp?",
-      a: "Yes. The text classification model only looks at the text. You can paste a WhatsApp message into the demo, as long as it is written in Indonesian.",
-    },
-  ];
-
   return (
-    <div className="p-8 text-white max-w-5xl mx-auto space-y-16 pb-20">
-      <section>
-        <h1 className="text-4xl font-bold mb-4">How It Works</h1>
-        <p className="text-gray-300 text-lg">
+    <div className="page stack">
+      <header>
+        <SplitHeading
+          as="h1"
+          scrub={false}
+          className="display text-5xl md:text-6xl"
+        >
+          How It Works
+        </SplitHeading>
+        <p className="mt-6 max-w-3xl text-xl text-ink-2">
           SMS-Guard uses a six-step pipeline to clean disguised text and
           classify it using Natural Language Processing (NLP).
         </p>
-      </section>
+      </header>
 
-      <section>
-        <h2 className="text-2xl font-bold mb-6 text-[#ff6b35]">The Pipeline</h2>
-        <div className="flex flex-col md:flex-row gap-2 text-center text-sm font-bold">
-          <div className="flex-1 bg-[#2a2a2a] p-4 rounded-lg border border-gray-700">
-            Input
-          </div>
-          <div className="flex items-center justify-center text-gray-500">
-            →
-          </div>
-          <div className="flex-1 bg-[#2a2a2a] p-4 rounded-lg border border-gray-700">
-            Validation
-          </div>
-          <div className="flex items-center justify-center text-gray-500">
-            →
-          </div>
-          <div className="flex-1 bg-[#2a2a2a] p-4 rounded-lg border border-gray-700">
-            Cleaning
-          </div>
-          <div className="flex items-center justify-center text-gray-500">
-            →
-          </div>
-          <div className="flex-1 bg-[#ff6b35] p-4 rounded-lg text-white shadow-lg">
-            Normalization
-          </div>
-          <div className="flex items-center justify-center text-gray-500">
-            →
-          </div>
-          <div className="flex-1 bg-[#2a2a2a] p-4 rounded-lg border border-gray-700">
-            Classification
-          </div>
-        </div>
-      </section>
+      <Section title="The Pipeline">
+        <Card lift={false} className="p-0">
+          <ol className="grid grid-cols-1 gap-px bg-ink md:grid-cols-5">
+            {PIPELINE.map((name) => (
+              <li
+                key={name}
+                className={`relative px-4 py-6 text-center font-display text-sm font-bold md:after:absolute md:after:-right-[0.45rem] md:after:top-1/2 md:after:z-10 md:after:-translate-y-1/2 md:after:bg-ink md:after:px-1 md:after:text-paper md:after:content-['→'] md:last:after:content-none ${
+                  name === "Normalization" ? "bg-coral" : "bg-paper"
+                }`}
+              >
+                {name}
+              </li>
+            ))}
+          </ol>
+        </Card>
+      </Section>
 
-      <section>
-        <h2 className="text-2xl font-bold mb-4 text-[#ff6b35]">
-          The 8 Normalization Rules
-        </h2>
-        <p className="text-gray-300 mb-4">
+      <Section title="The 8 Normalization Rules">
+        <p className="mb-6 max-w-3xl text-ink-2">
           The normalizer processes token by token. Order matters: we protect
           numbers first before touching anything else.
         </p>
-        <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse">
-            <thead>
-              <tr className="bg-[#1e1e1e] text-gray-300">
-                <th className="p-3 border border-gray-700">Step</th>
-                <th className="p-3 border border-gray-700">Rule</th>
-                <th className="p-3 border border-gray-700">Example</th>
-              </tr>
-            </thead>
-            <tbody className="text-sm">
-              <tr className="bg-[#2a2a2a]">
-                <td className="p-3 border border-gray-700 font-bold text-[#ff6b35]">
-                  1
-                </td>
-                <td className="p-3 border border-gray-700">Numeric Guard</td>
-                <td className="p-3 border border-gray-700 font-mono">
-                  PIN 94AD653 <span className="text-gray-500">(unchanged)</span>
-                </td>
-              </tr>
-              <tr className="bg-[#1e1e1e]">
-                <td className="p-3 border border-gray-700 font-bold text-[#ff6b35]">
-                  2
-                </td>
-                <td className="p-3 border border-gray-700">
-                  Protected Tokens & URLs
-                </td>
-                <td className="p-3 border border-gray-700 font-mono">
-                  4G, 5GB <span className="text-gray-500">(unchanged)</span>
-                </td>
-              </tr>
-              <tr className="bg-[#2a2a2a]">
-                <td className="p-3 border border-gray-700 font-bold text-[#ff6b35]">
-                  3
-                </td>
-                <td className="p-3 border border-gray-700">
-                  Symbols to Letters
-                </td>
-                <td className="p-3 border border-gray-700 font-mono">
-                  sc@m → scam
-                </td>
-              </tr>
-              <tr className="bg-[#1e1e1e]">
-                <td className="p-3 border border-gray-700 font-bold text-[#ff6b35]">
-                  4
-                </td>
-                <td className="p-3 border border-gray-700">
-                  Separator Removal
-                </td>
-                <td className="p-3 border border-gray-700 font-mono">
-                  s.c.a.m → scam
-                </td>
-              </tr>
-              <tr className="bg-[#2a2a2a]">
-                <td className="p-3 border border-gray-700 font-bold text-[#ff6b35]">
-                  5
-                </td>
-                <td className="p-3 border border-gray-700">
-                  Elongation Reduction
-                </td>
-                <td className="p-3 border border-gray-700 font-mono">
-                  buruaaan → buruan
-                </td>
-              </tr>
-              <tr className="bg-[#1e1e1e]">
-                <td className="p-3 border border-gray-700 font-bold text-[#ff6b35]">
-                  6
-                </td>
-                <td className="p-3 border border-gray-700">
-                  Leetspeak Translation
-                </td>
-                <td className="p-3 border border-gray-700 font-mono">
-                  gr4tis → gratis
-                </td>
-              </tr>
-              <tr className="bg-[#2a2a2a]">
-                <td className="p-3 border border-gray-700 font-bold text-[#ff6b35]">
-                  7
-                </td>
-                <td className="p-3 border border-gray-700">Slang Expansion</td>
-                <td className="p-3 border border-gray-700 font-mono">
-                  yg → yang, dri → dari
-                </td>
-              </tr>
-              <tr className="bg-[#1e1e1e]">
-                <td className="p-3 border border-gray-700 font-bold text-[#ff6b35]">
-                  8
-                </td>
-                <td className="p-3 border border-gray-700">Symbol Cleanup</td>
-                <td className="p-3 border border-gray-700 font-mono">
-                  gratis! → gratis
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+        <Card lift={false} className="overflow-hidden p-0">
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse text-left">
+              <thead>
+                <tr className="bg-ink text-paper">
+                  <th className="p-4 font-display">Step</th>
+                  <th className="p-4 font-display">Rule</th>
+                  <th className="p-4 font-display">Example</th>
+                </tr>
+              </thead>
+              <tbody className="text-sm">
+                {RULES.map((r) => (
+                  <tr
+                    key={r.step}
+                    className="border-t-[1.5px] border-ink odd:bg-paper even:bg-paper-2"
+                  >
+                    <td className="p-4 font-mono font-bold text-signal-ink">
+                      {r.step}
+                    </td>
+                    <td className="p-4">{r.rule}</td>
+                    <td className="p-4 font-mono">
+                      {r.example}
+                      {r.note && <span className="text-ink-2"> {r.note}</span>}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Card>
 
-        <div className="bg-[#1e1e1e] border-l-4 border-[#ff6b35] p-4 mt-6">
-          <h4 className="font-bold text-white mb-1">Why protect numbers?</h4>
-          <p className="text-sm text-gray-300">
+        <Card lift={false} className="card-tint mt-6">
+          <h4 className="display text-xl">Why protect numbers?</h4>
+          <p className="mt-2 text-sm text-ink-2">
             98.2% of Fraud messages in our dataset contain numbers (PINs, phone
             numbers, cash amounts). If the normalizer accidentally alters a PIN
-            like <span className="font-mono text-white">94AD653</span> or a cash
-            amount like <span className="font-mono text-white">Rp.45jt</span>,
-            the model loses its strongest signal for detecting fraud.
+            like <span className="code text-ink">94AD653</span> or a cash amount
+            like <span className="code text-ink">Rp.45jt</span>, the model loses
+            its strongest signal for detecting fraud.
           </p>
-        </div>
-      </section>
+        </Card>
+      </Section>
 
-      <section>
-        <h2 className="text-2xl font-bold mb-6 text-[#ff6b35]">
-          The Two Models
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-[#2a2a2a] p-6 rounded-xl border border-gray-700">
-            <h3 className="font-bold text-xl text-white mb-2">
+      <Section title="The Two Models">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+          <Card index={0}>
+            <h3 className="display text-2xl">
               Baseline: TF-IDF + Logistic Regression
             </h3>
-            <p className="text-sm text-gray-400 mb-4">
+            <p className="mt-2 text-sm text-ink-2">
               Analogy: Giving a score to words that are unique to a specific
               class.
             </p>
-            <ul className="text-sm space-y-2 text-gray-300 list-disc list-inside">
+            <ul className="mt-4 list-disc space-y-2 pl-5 text-sm">
               <li>
                 <strong>Pros:</strong> Very fast, interpretable, easy to run on
                 low-end devices.
@@ -212,17 +163,15 @@ export default function Method() {
                 word matching.
               </li>
             </ul>
-          </div>
+          </Card>
 
-          <div className="bg-[#2a2a2a] p-6 rounded-xl border border-[#ff6b35]">
-            <h3 className="font-bold text-xl text-white mb-2">
-              Main: IndoBERT
-            </h3>
-            <p className="text-sm text-gray-400 mb-4">
+          <Card index={1} className="card-signal">
+            <h3 className="display text-2xl">Main: IndoBERT</h3>
+            <p className="mt-2 text-sm text-ink-2">
               Analogy: Hiring a fluent Indonesian speaker and training them
               specifically to spot SMS fraud.
             </p>
-            <ul className="text-sm space-y-2 text-gray-300 list-disc list-inside">
+            <ul className="mt-4 list-disc space-y-2 pl-5 text-sm">
               <li>
                 <strong>Pros:</strong> Understands full sentence context and
                 nuance.
@@ -232,36 +181,51 @@ export default function Method() {
                 and needs calibration.
               </li>
             </ul>
-          </div>
+          </Card>
         </div>
-      </section>
+      </Section>
 
-      <section>
-        <h2 className="text-2xl font-bold mb-6 text-[#ff6b35]">
-          Frequently Asked Questions
-        </h2>
-        <div className="space-y-3">
-          {faqs.map((faq, i) => (
-            <div
-              key={i}
-              className="bg-[#2a2a2a] rounded-lg border border-gray-700 overflow-hidden"
-            >
-              <button
-                onClick={() => toggleFaq(i)}
-                className="w-full text-left p-4 font-bold text-white flex justify-between items-center hover:bg-[#333] transition"
-              >
-                {faq.q}
-                <span>{openFaq === i ? "−" : "+"}</span>
-              </button>
-              {openFaq === i && (
-                <div className="px-4 pb-4 pt-3 text-sm text-gray-300 border-t border-gray-700 mt-2 leading-relaxed">
-                  {faq.a}
-                </div>
-              )}
-            </div>
-          ))}
+      <Section title="Frequently Asked Questions">
+        <div className="flex flex-col gap-4">
+          {FAQS.map((faq, i) => {
+            const open = openFaq === i;
+            return (
+              <Card key={faq.q} index={i} lift={false} className="p-0">
+                <h3>
+                  <button
+                    onClick={() => toggleFaq(i)}
+                    aria-expanded={open}
+                    className="flex w-full cursor-pointer items-center justify-between gap-4 px-6 py-4 text-left font-display text-lg font-bold hover:bg-signal-soft"
+                  >
+                    {faq.q}
+                    <span
+                      aria-hidden="true"
+                      className="flex h-7 w-7 shrink-0 items-center justify-center border-[1.5px] border-ink bg-paper font-mono text-base"
+                    >
+                      {open ? "−" : "+"}
+                    </span>
+                  </button>
+                </h3>
+                <AnimatePresence initial={false}>
+                  {open && (
+                    <motion.div
+                      initial={{ height: 0 }}
+                      animate={{ height: "auto" }}
+                      exit={{ height: 0 }}
+                      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                      className="overflow-hidden"
+                    >
+                      <p className="border-t-[1.5px] border-ink px-6 py-4 text-sm leading-relaxed text-ink-2">
+                        {faq.a}
+                      </p>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </Card>
+            );
+          })}
         </div>
-      </section>
+      </Section>
     </div>
   );
 }
