@@ -35,7 +35,7 @@ The test set has 4 x 1,142 = 4,568 messages (seed 42).
 
 ## Setup of the experiment
 
-- Dataset: [SMS Spam Bahasa Indonesia](https://gist.github.com/agtbaskara/a1a7017027cc1df9d35cf06e1e5575b7), 1,143 messages (1,142 after dropping missing values, label conflicts and exact duplicates), Creative Commons licence. Classes: 568 normal, 335 fraud, 239 promotion.
+- Dataset: Dataset SMS Spam by Yudi Wibisono (blog post, 5 August 2018), hosted as a [GitHub Gist](https://gist.github.com/agtbaskara/a1a7017027cc1df9d35cf06e1e5575b7) by agtbaskara. Licence: see the original blog post. 1,143 messages, 1 exact duplicate removed (1,142). Classes: 568 normal, 335 fraud, 239 promotion.
 - 5-fold `StratifiedGroupKFold`, grouped by message template, so near-identical messages never appear in both train and test.
 - Metrics: macro-F1, fraud recall, ΔF1 (drop in macro-F1 against clean text) and ASR (attack success rate: share of fraud messages caught on clean text that slip through after disguise).
 - Targets: ΔF1 < 0.05, ASR <= 0.10, macro-F1 >= 0.75, fraud recall >= 0.85.
@@ -59,7 +59,7 @@ Level 4, the hardest case:
 | IndoBERT | without | 0.522 | 0.612 | 0.427 | 0.351 |
 | IndoBERT | with | 0.860 | 0.952 | 0.090 | 0.006 |
 
-Levels 1 to 3 barely hurt either model (ΔF1 about 0.01 or less without the normalizer), so the normalizer matters mostly at level 4. At level 4, IndoBERT with the normalizer still misses the ΔF1 target (0.090 against 0.05). The full tables are in `results/*_summary.csv`, and the per-message predictions in `results/*_predictions.csv`.
+Levels 1 to 3 barely hurt either model (ΔF1 about 0.01 or less without the normalizer), so the normalizer matters mostly at level 4. At level 4 the normalizer lifts IndoBERT from 0.522 to 0.860 macro-F1 (ASR 0.006), but its ΔF1 (0.090) stays above the 0.05 target. The full tables are in `results/*_summary.csv`, and the per-message predictions in `results/*_predictions.csv`.
 
 How well the normalizer restores the original text (`results/normalizer_recovery.csv`):
 
@@ -75,12 +75,12 @@ At level 4 almost no message is restored exactly, but the keywords that decide t
 ## Limitations
 
 - The test set is synthetic and made by our own generator. Results show robustness to these disguises, not to real scammers.
-- The normalizer and the level 1 to 3 generator share the same 49-keyword list, so those levels are an upper bound.
+- The normalizer and the level 1 to 3 generator share the same 49-keyword list, so results on those levels are likely optimistic.
 - Punctuation inside words (`gratiiis!!!`) and mixed codes can still slip through.
-- Small and old dataset (1,143 messages, roughly 2011 to 2017), and the boundary between fraud and promotion is sometimes unclear.
+- Small dataset (1,143 messages; the years mentioned inside the messages range from 2011 to 2017), and the boundary between fraud and promotion is sometimes unclear.
 - One seed and 5 folds: the IndoBERT advantage (about 2 macro-F1 points, higher in all 5 folds, paired t-test p of about 0.02) is indicative, not conclusive.
-- IndoBERT results can shift slightly when re-run because of GPU variation.
-- The demo serves only TF-IDF + LR. IndoBERT needs a GPU, so its results are shown, not run live.
+- IndoBERT was run on a Colab GPU; re-runs may differ slightly.
+- The demo serves only TF-IDF + LR. IndoBERT needs a GPU, so its results are shown in the tables, not run live.
 
 ## Repository layout
 
