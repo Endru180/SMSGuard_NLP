@@ -8,7 +8,7 @@ const QUESTIONS = [
   },
   {
     title: "RQ2: Degradation",
-    text: "How much does synthetic obfuscation (levels 1–3) degrade performance in terms of ΔF1 and Attack Success Rate (ASR)?",
+    text: "How much does synthetic obfuscation (levels 1–4) degrade performance in terms of ΔF1 and Attack Success Rate (ASR)?",
   },
   {
     title: "RQ3: Recovery",

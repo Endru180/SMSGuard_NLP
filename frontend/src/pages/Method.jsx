@@ -37,22 +37,26 @@ const PIPELINE = [
 const RULES = [
   {
     step: 1,
-    rule: "Numeric Guard",
-    example: "PIN 94AD653",
-    note: "(unchanged)",
+    rule: "Protect structured values",
+    example: "PIN 94AD653, Rp.45jt → __pin__, __rp__",
+  },
+  { step: 2, rule: "Join spaced letters", example: "m e n a n g → menang" },
+  { step: 3, rule: "Remove separators", example: "s.c.a.m → scam" },
+  {
+    step: 4,
+    rule: "Decode symbols & leetspeak",
+    example: "sc@m → scam, gr4tis → gratis",
   },
   {
-    step: 2,
-    rule: "Protected Tokens & URLs",
-    example: "4G, 5GB",
-    note: "(unchanged)",
+    step: 5,
+    rule: "Shorten repeated letters",
+    example: "gratiiis → gratis (only if the result is a known word)",
   },
-  { step: 3, rule: "Symbols to Letters", example: "sc@m → scam" },
-  { step: 4, rule: "Separator Removal", example: "s.c.a.m → scam" },
-  { step: 5, rule: "Elongation Reduction", example: "buruaaan → buruan" },
-  { step: 6, rule: "Leetspeak Translation", example: "gr4tis → gratis" },
-  { step: 7, rule: "Slang Expansion", example: "yg → yang, dri → dari" },
-  { step: 8, rule: "Symbol Cleanup", example: "gratis! → gratis" },
+  {
+    step: 6,
+    rule: "Merge split words",
+    example: "gra tis → gratis (known words only)",
+  },
 ];
 
 export default function Method() {
@@ -73,7 +77,7 @@ export default function Method() {
           How It Works
         </SplitHeading>
         <p className="mt-6 max-w-3xl text-xl text-ink-2">
-          SMS-Guard uses a six-step pipeline to clean disguised text and
+          SMS-Guard uses a five-step pipeline to clean disguised text and
           classify it using Natural Language Processing (NLP).
         </p>
       </header>
@@ -95,10 +99,13 @@ export default function Method() {
         </Card>
       </Section>
 
-      <Section title="The 8 Normalization Rules">
+      <Section title="The 6 Normalization Rules">
         <p className="mb-6 max-w-3xl text-ink-2">
-          The normalizer processes token by token. Order matters: we protect
-          numbers first before touching anything else.
+          The normalizer works on text that was already cleaned: lowercased,
+          with PINs, phone numbers, cash amounts and links replaced by typed
+          tokens such as __pin__. It rebuilds words from a list of 49
+          suspicious keywords, so words outside that list are only partly
+          decoded.
         </p>
         <Card lift={false} className="overflow-hidden p-0">
           <div className="overflow-x-auto">
@@ -135,10 +142,12 @@ export default function Method() {
           <h4 className="display text-xl">Why protect numbers?</h4>
           <p className="mt-2 text-sm text-ink-2">
             98.2% of Fraud messages in our dataset contain numbers (PINs, phone
-            numbers, cash amounts). If the normalizer accidentally alters a PIN
-            like <span className="code text-ink">94AD653</span> or a cash amount
-            like <span className="code text-ink">Rp.45jt</span>, the model loses
-            its strongest signal for detecting fraud.
+            numbers, cash amounts). The cleaning step replaces them with typed
+            tokens (<span className="code text-ink">__pin__</span>,{" "}
+            <span className="code text-ink">__rp__</span>,{" "}
+            <span className="code text-ink">__phone__</span>) before the
+            normalizer runs, so the normalizer cannot alter them and the model
+            still sees that a message contains a PIN or an amount.
           </p>
         </Card>
       </Section>
