@@ -175,12 +175,9 @@ export default function Home({ setCurrentPage }) {
         <div className="mt-4 flex flex-col gap-3">
           <div className="flex flex-wrap items-center gap-3">
             <Tag tone="ok">COMPLETED</Tag>
-            <span className="text-sm">Exploratory Data Analysis (EDA)</span>
-          </div>
-          <div className="flex flex-wrap items-center gap-3">
-            <Tag tone="promo">IN PROGRESS</Tag>
             <span className="text-sm">
-              Normalization Module, Model Training, Evaluation
+              Exploratory Data Analysis, Normalization Module, Model Training,
+              Evaluation
             </span>
           </div>
         </div>

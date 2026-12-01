@@ -13,8 +13,8 @@ const DATASET_STATS = [
 const DISTRIBUTION = [
   {
     name: "Normal",
-    width: "49.8%",
-    text: "569 (49.8%)",
+    width: "49.7%",
+    text: "568 (49.7%)",
     bar: "bg-ok text-white",
   },
   {
@@ -130,7 +130,7 @@ export default function DataResults() {
       <Section title="Experimental Design">
         <p className="mb-6 max-w-3xl text-ink-2">
           We evaluate 2 models × 2 conditions (without and with normalization) ×
-          4 test sets (Clean, Obfuscated L1, L2, L3).
+          5 test sets (Clean, Obfuscated L1, L2, L3, L4).
         </p>
         <Card lift={false} className="p-0">
           <dl className="divide-y-[1.5px] divide-ink">
@@ -153,14 +153,15 @@ export default function DataResults() {
             <SplitHeading as="h2" className="display text-3xl md:text-4xl">
               Results
             </SplitHeading>
-            <Tag tone="promo">PENDING MODEL TRAINING</Tag>
+            <Tag tone="ok">FINAL (5-FOLD MEAN)</Tag>
           </div>
         </div>
 
         <p className="mt-6 mb-6 text-sm text-ink-2">
-          The table below loads directly from{" "}
-          <span className="code">results.json</span>. Cells with missing final
-          data are marked as pending.
+          The table below is read from the experiment output in{" "}
+          <span className="code">results/</span> (mean over 5 folds). ΔF1 and
+          ASR are measured against the clean test set, so they are not defined
+          for it.
         </p>
 
         <Card lift={false} className="overflow-hidden p-0">
@@ -171,7 +172,7 @@ export default function DataResults() {
               </div>
             ) : results.length === 0 ? (
               <div className="p-8 text-center text-ink-2">
-                No results data yet. (results.json is currently empty).
+                No results found. Check that the results/ folder exists.
               </div>
             ) : (
               <table className="w-full text-left text-sm">
@@ -229,8 +230,7 @@ export default function DataResults() {
       <Section title="Error Analysis">
         <p className="mb-6 text-sm text-ink-2">
           The most expensive mistakes are Fraud messages classified as
-          Non-Fraud. Below are examples loaded from{" "}
-          <span className="code">errors.json</span>.
+          Non-Fraud. Below are fraud messages that were not detected on clean text.
         </p>
 
         <Card lift={false} className="card-tint">
@@ -238,8 +238,7 @@ export default function DataResults() {
             <div className="text-center text-ink-2">Loading errors...</div>
           ) : errors.length === 0 ? (
             <div className="text-center text-ink-2">
-              No error data available yet. This section will populate once the
-              team finalizes model evaluation.
+              No error data available.
             </div>
           ) : (
             <div className="flex flex-col gap-4">
