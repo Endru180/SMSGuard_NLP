@@ -35,7 +35,8 @@ The test set has 4 x 1,142 = 4,568 messages (seed 42).
 
 ## Setup of the experiment
 
-- Dataset: Dataset SMS Spam by Yudi Wibisono (blog post, 5 August 2018), hosted as a [GitHub Gist](https://gist.github.com/agtbaskara/a1a7017027cc1df9d35cf06e1e5575b7) by agtbaskara. Licence: see the original blog post. 1,143 messages, 1 exact duplicate removed (1,142). Classes: 568 normal, 335 fraud, 239 promotion.
+- Dataset: Dataset SMS Spam by Yudi Wibisono (blog post, 5 August 2018), hosted as a [GitHub Gist](https://gist.github.com/agtbaskara/a1a7017027cc1df9d35cf06e1e5575b7) by agtbaskara. Published by the author under a Creative Commons licence (the post does not name a specific variant). 1,143 messages, 1 exact duplicate removed (1,142). Classes: 568 normal, 335 fraud, 239 promotion.
+- Data licence note: the files in `dataset/` that are derived from it (cleaned data, folds, obfuscated test set) are shared for this non-commercial course project. If you reuse them, please credit the original author and follow the licence in his blog post.
 - 5-fold `StratifiedGroupKFold`, grouped by message template, so near-identical messages never appear in both train and test.
 - Metrics: macro-F1, fraud recall, ΔF1 (drop in macro-F1 against clean text) and ASR (attack success rate: share of fraud messages caught on clean text that slip through after disguise).
 - Targets: ΔF1 < 0.05, ASR <= 0.10, macro-F1 >= 0.75, fraud recall >= 0.85.
